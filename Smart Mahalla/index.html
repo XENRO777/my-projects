@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartMahalla — Boshqaruv Paneli</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ===== LOADING SCREEN ===== -->
+<div id="loading-screen">
+  <div class="loading-particles"></div>
+  <div class="loading-logo">
+    <div class="loading-logo-icon">🏘️</div>
+    <div class="loading-logo-text">
+      <h1>SmartMahalla</h1>
+      <p>Boshqaruv Tizimi</p>
+    </div>
+  </div>
+  <div class="loading-ring"></div>
+  <div class="loading-dots">
+    <span></span><span></span><span></span>
+  </div>
+  <p class="loading-tagline">Mahallangizni aqlli boshqaring</p>
+</div>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ===== MAHALLA DETAIL (Modal Page) ===== -->
+<div id="mahalla-detail" class="mahalla-detail">
+  <div class="mahalla-detail-inner">
+
+    <!-- Detail Header -->
+    <div class="mahalla-detail-header">
+      <div class="detail-header-top">
+        <button class="detail-back-btn" id="detail-back">← Orqaga</button>
+        <div class="detail-header-info">
+          <div class="detail-mahalla-icon" id="detail-icon">🌿</div>
+          <div class="detail-header-text">
+            <h2 id="detail-name">Bog'ishamol MFY</h2>
+            <p id="detail-subtitle">1-sektor | Rais: Akmal Karimov</p>
+          </div>
+        </div>
+        <button class="btn" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3)" onclick="showToast('Murojaat','Yangi murojaat formasi ochildi','info')">+ Murojaat yuborish</button>
+      </div>
+      <div class="detail-header-stats">
+        <div class="detail-stat">
+          <label>Jami Aholi</label>
+          <span id="detail-aholi">4 820</span>
+        </div>
+        <div class="detail-stat">
+          <label>Hal qilingan</label>
+          <span id="detail-hal">142</span>
+        </div>
+        <div class="detail-stat">
+          <label>Kutilmoqda</label>
+          <span id="detail-kutilmoqda">8</span>
+        </div>
+        <div class="detail-stat">
+          <label>Sog'liqlik Ball</label>
+          <span id="detail-score">87/100</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Tabs -->
+    <div class="detail-tabs">
+      <button class="tab-btn active" data-tab="yangiliklar">📰 Yangiliklar</button>
+      <button class="tab-btn" data-tab="murojaatlar">💬 Murojaatlar</button>
+      <button class="tab-btn" data-tab="savdogarlar">🏪 Savdogarlar</button>
+      <button class="tab-btn" data-tab="ustalar">🔧 Ustalar</button>
+      <button class="tab-btn" data-tab="xarita">🗺️ Xarita</button>
+      <button class="tab-btn" data-tab="aholi">👥 Aholi</button>
+    </div>
+
+    <!-- Tab Contents -->
+    <div id="tab-yangiliklar" class="tab-content active"></div>
+    <div id="tab-murojaatlar" class="tab-content"></div>
+    <div id="tab-savdogarlar" class="tab-content"></div>
+    <div id="tab-ustalar" class="tab-content"></div>
+    <div id="tab-xarita" class="tab-content"></div>
+    <div id="tab-aholi" class="tab-content"></div>
+
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">🏘️</div>
+      <div class="sidebar-logo-text">
+        <h2>SmartMahalla</h2>
+        <p>Boshqaruv paneli</p>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Asosiy</div>
+      <button class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">🏠</span> Bosh sahifa
+      </button>
+      <button class="nav-item" data-page="mahallalar">
+        <span class="nav-icon">🏘️</span> Mahallalar
+      </button>
+      <button class="nav-item" data-page="aholi">
+        <span class="nav-icon">👥</span> Aholi ro'yxati
+      </button>
+      <button class="nav-item" data-page="murojaatlar">
+        <span class="nav-icon">💬</span> Murojaatlar
+        <span class="nav-badge">12</span>
+      </button>
+      <button class="nav-item" data-page="xodimlar">
+        <span class="nav-icon">👤</span> Xodimlar
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Intellekt va Tahlil</div>
+      <button class="nav-item" data-page="ai">
+        <span class="nav-icon">✨</span> AI Yordamchi
+        <span class="nav-badge ai-badge">AI</span>
+      </button>
+      <button class="nav-item" data-page="tokenlar">
+        <span class="nav-icon">🪙</span> Tokenlar
+      </button>
+      <button class="nav-item" data-page="kpi">
+        <span class="nav-icon">📊</span> KPI Reyting
+      </button>
+      <button class="nav-item" data-page="integratsiya">
+        <span class="nav-icon">🔗</span> Integratsiya
+      </button>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="nav-item" data-page="sozlamalar">
+        <span class="nav-icon">⚙️</span> Sozlamalar
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Fuqaro, mahalla yoki murojaat qidirish..."/>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-btn">🌐 UZ</div>
+        <div class="topbar-btn">
+          🔔
+          <div class="notif-dot"></div>
+        </div>
+        <div class="topbar-user">
+          <div class="topbar-avatar">IS</div>
+          <div class="topbar-user-info">
+            <div class="topbar-user-name">isk</div>
+            <div class="topbar-user-role">Foydalanuvchi</div>
+          </div>
+        </div>
+        <div class="topbar-btn" onclick="showToast('Chiqish','Tizimdan chiqildi','info')">🚪</div>
+      </div>
+    </header>
+
+    <!-- =================== DASHBOARD =================== -->
+    <div id="page-dashboard" class="page active">
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Bosh sahifa</h1>
+            <p>Toshkent shahar bo'yicha umumiy ko'rsatkichlar va jonli faoliyat</p>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-outline" onclick="showToast('Yuklanmoqda','Hisobot tayyorlanmoqda...','info')">📥 Hisobot yuklab olish</button>
+            <button class="btn btn-primary" onclick="navigateTo('ai')">✨ AI xulosa</button>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-info">
+              <label>Jami Aholi</label>
+              <div class="stat-value" data-count="38640">0</div>
+              <div class="stat-change up">↑ +2.1% bu oy</div>
+            </div>
+            <div class="stat-icon indigo">👥</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <label>Faol Mahallalar</label>
+              <div class="stat-value" data-count="8">0</div>
+              <div class="stat-change up">↑ 100% qamrov</div>
+            </div>
+            <div class="stat-icon green">🏘️</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <label>Yangi Murojaatlar</label>
+              <div class="stat-value" data-count="47">0</div>
+              <div class="stat-change up">↑ +23% kechagi</div>
+            </div>
+            <div class="stat-icon amber">💬</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <label>Tarqatilgan Tokenlar</label>
+              <div class="stat-value" data-count="12480">0</div>
+              <div class="stat-change up">↑ +540 bugun</div>
+            </div>
+            <div class="stat-icon violet">🪙</div>
+          </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid-2">
+          <!-- Rating -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Mahalla salomatligi reytingi</div>
+                <div class="card-subtitle">Hal qilingan murojaatlar va fuqaro qoniqishi asosida</div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="navigateTo('mahallalar')">Barchasi →</button>
+            </div>
+            <div class="card-body">
+              <div id="rating-list" class="rating-list"></div>
+            </div>
+          </div>
+
+          <!-- AI Alerts -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">✨ AI ogohlantirishlar</div>
+            </div>
+            <div class="card-body">
+              <div class="ai-alerts">
+                <div class="ai-alert red">
+                  <div class="ai-alert-title">🔴 Ishsizlik darajasi oshdi</div>
+                  <div class="ai-alert-text">4-sektorda ishsizlik darajasi 5% ga oshdi. Tavsiya: Bandlik dasturini faollashtirish va Temir daftarni yangilash.</div>
+                </div>
+                <div class="ai-alert blue">
+                  <div class="ai-alert-title">🔵 Murojaatlar oqimi yuqori</div>
+                  <div class="ai-alert-text">Bugun MyGov dan 47 ta yangi murojaat keldi. O'rtacha kunlik ko'rsatkichdan 23% yuqori.</div>
+                </div>
+                <div class="ai-alert green">
+                  <div class="ai-alert-title">🟢 Yangi Hayot MFY yetakchi</div>
+                  <div class="ai-alert-text">Nodira Tursunova rahbarligidagi mahalla bu hafta 187 ta murojaatni hal qildi (+14%).</div>
+                </div>
+                <div class="ai-alert amber">
+                  <div class="ai-alert-title">🟡 Xizmat sifati pasaydi</div>
+                  <div class="ai-alert-text">Olmazor MFY da fuqarolar qoniqish darajasi 64% ga tushdi. Inspektor bilan suhbat tavsiya etiladi.</div>
+                </div>
+              </div>
+              <button class="btn btn-primary" style="width:100%;margin-top:16px;justify-content:center" onclick="navigateTo('ai')">AI Yordamchini ochish →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Appeals -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📋 So'nggi murojaatlar</div>
+              <div class="card-subtitle">Real vaqt rejimida yangilanmoqda</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="navigateTo('murojaatlar')">Barchasi →</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr>
+                <th>ID</th><th>Mavzu</th><th>Fuqaro</th><th>Manba</th><th>Muhimlik</th><th>Mas'ul</th><th>Holat</th>
+              </tr></thead>
+              <tbody>
+                <tr>
+                  <td><b style="color:#4F46E5">M-2401</b></td>
+                  <td>Ko'cha yoritgichlari ishlamayapti</td>
+                  <td>Karimov Akmal</td>
+                  <td><span class="badge badge-blue">MyGov</span></td>
+                  <td><span class="badge badge-red">Yuqori</span></td>
+                  <td>Akmal Karimov</td>
+                  <td><span class="badge badge-blue">Yangi</span></td>
+                </tr>
+                <tr>
+                  <td><b style="color:#4F46E5">M-2402</b></td>
+                  <td>Suv bosimi past</td>
+                  <td>Yusupova Dilnoza</td>
+                  <td><span class="badge badge-blue">MyGov</span></td>
+                  <td><span class="badge badge-amber">O'rta</span></td>
+                  <td>Dilshod Yusupov</td>
+                  <td><span class="badge badge-amber">Jarayonda</span></td>
+                </tr>
+                <tr>
+                  <td><b style="color:#4F46E5">M-2403</b></td>
+                  <td>Yo'lda chuqur paydo bo'lgan</td>
+                  <td>Tursunov Jamshid</td>
+                  <td><span class="badge badge-violet">E-Mahalla</span></td>
+                  <td><span class="badge badge-red">Yuqori</span></td>
+                  <td>Nodira Tursunova</td>
+                  <td><span class="badge badge-green">Hal qilindi</span></td>
+                </tr>
+                <tr>
+                  <td><b style="color:#4F46E5">M-2404</b></td>
+                  <td>Pensiya hujjatlari</td>
+                  <td>Rahimova Zulfiya</td>
+                  <td><span class="badge badge-gray">Shaxsan</span></td>
+                  <td><span class="badge badge-gray">Past</span></td>
+                  <td>Sherzod Rahimov</td>
+                  <td><span class="badge badge-amber">Jarayonda</span></td>
+                </tr>
+                <tr>
+                  <td><b style="color:#4F46E5">M-2405</b></td>
+                  <td>Ish o'rni so'rovi</td>
+                  <td>Ismoilov Bekzod</td>
+                  <td><span class="badge badge-blue">MyGov</span></td>
+                  <td><span class="badge badge-amber">O'rta</span></td>
+                  <td>Gulnora Ismoilova</td>
+                  <td><span class="badge badge-blue">Yangi</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== MAHALLALAR =================== -->
+    <div id="page-mahallalar" class="page">
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Mahallalar va Raislar</h1>
+            <p>8 ta faol mahalla, 38 640 nafar aholi</p>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Yangi Mahalla','Yangi mahalla qo\'shish formasi ochildi','info')">+ Yangi mahalla qo'shish</button>
+        </div>
+
+        <div class="search-filter-row">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-field" id="mahalla-search" placeholder="Mahalla yoki rais qidirish..."/>
+          </div>
+          <button class="btn btn-outline" onclick="showToast('Filtr','Filtr paneli ochildi','info')">⚙️ Filtr</button>
+        </div>
+
+        <div class="mahalla-grid" id="mahalla-grid"></div>
+      </div>
+    </div>
+
+    <!-- =================== AHOLI =================== -->
+    <div id="page-aholi" class="page">
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Aholi ro'yxati</h1>
+            <p>Fuqarolar va xonadonlar bazasi (CRM)</p>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-outline" onclick="showToast('Excel','Ma\'lumotlar eksport qilindi','success')">📥 Excel</button>
+            <button class="btn btn-primary" onclick="showToast('Yangi Fuqaro','Yangi fuqaro qo\'shish formasi ochildi','info')">+ Yangi fuqaro qo'shish</button>
+          </div>
+        </div>
+
+        <div class="search-filter-row">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-field" placeholder="Ism, PINFL yoki xonadon bo'yicha qidirish..."/>
+          </div>
+          <button class="btn btn-outline">⚙️ Filtrlar</button>
+          <button class="btn btn-success" onclick="showToast('OneID','Sinxronizatsiya boshlandi','info')">🔄 OneID sinxronlash</button>
+        </div>
+
+        <div class="card">
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr>
+                <th><input type="checkbox"/></th>
+                <th>F.I.Sh</th><th>PINFL</th><th>Yosh</th><th>Xonadon</th><th>Mahalla</th><th>Holat</th><th>Daftar</th><th>Tokenlar</th>
+              </tr></thead>
+              <tbody>
+                <tr>
+                  <td><input type="checkbox"/></td>
+                  <td><div style="display:flex;align-items:center;gap:10px"><div class="resident-avatar" style="width:32px;height:32px;font-size:11px;border-radius:8px">KA</div> Karimov Akmal Sobirovich</div></td>
+                  <td style="color:#6B7280;font-size:12px">3****0123</td><td>40</td><td>X-001</td>
+                  <td>Bog'ishamol MFY</td>
+                  <td><span class="badge badge-green">Faol</span></td>
+                  <td style="color:#6B7280">—</td>
+                  <td><span style="color:#F59E0B;font-weight:700">🪙 245</span></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"/></td>
+                  <td><div style="display:flex;align-items:center;gap:10px"><div class="resident-avatar" style="width:32px;height:32px;font-size:11px;border-radius:8px">YD</div> Yusupova Dilnoza Akramovna</div></td>
+                  <td style="color:#6B7280;font-size:12px">4****0987</td><td>33</td><td>X-002</td>
+                  <td>Bog'ishamol MFY</td>
+                  <td><span class="badge badge-green">Faol</span></td>
+                  <td style="font-size:12px">Ayollar daftari</td>
+                  <td><span style="color:#F59E0B;font-weight:700">🪙 180</span></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"/></td>
+                  <td><div style="display:flex;align-items:center;gap:10px"><div class="resident-avatar" style="width:32px;height:32px;font-size:11px;border-radius:8px">TJ</div> Tursunov Jamshid Olimovich</div></td>
+                  <td style="color:#6B7280;font-size:12px">3****1234</td><td>24</td><td>X-003</td>
+                  <td>Chinobod MFY</td>
+                  <td><span class="badge badge-blue">Talaba</span></td>
+                  <td style="font-size:12px">Yoshlar daftari</td>
+                  <td><span style="color:#F59E0B;font-weight:700">🪙 95</span></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"/></td>
+                  <td><div style="display:flex;align-items:center;gap:10px"><div class="resident-avatar" style="width:32px;height:32px;font-size:11px;border-radius:8px">RZ</div> Rahimova Zulfiya Karimovna</div></td>
+                  <td style="color:#6B7280;font-size:12px">4****5678</td><td>67</td><td>X-004</td>
+                  <td>Yangi Hayot MFY</td>
+                  <td><span class="badge badge-violet">Pensioner</span></td>
+                  <td style="color:#6B7280">—</td>
+                  <td><span style="color:#F59E0B;font-weight:700">🪙 60</span></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"/></td>
+                  <td><div style="display:flex;align-items:center;gap:10px"><div class="resident-avatar" style="width:32px;height:32px;font-size:11px;border-radius:8px">IB</div> Ismoilov Bekzod Anvarovich</div></td>
+                  <td style="color:#6B7280;font-size:12px">3****9012</td><td>37</td><td>X-005</td>
+                  <td>Olmazor MFY</td>
+                  <td><span class="badge badge-red">Ishsiz</span></td>
+                  <td style="font-size:12px">Temir daftar</td>
+                  <td><span style="color:#F59E0B;font-weight:700">🪙 30</span></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"/></td>
+                  <td><div style="display:flex;align-items:center;gap:10px"><div class="resident-avatar" style="width:32px;height:32px;font-size:11px;border-radius:8px">NM</div> Nazarova Madina Sobirovna</div></td>
+                  <td style="color:#6B7280;font-size:12px">4****3456</td><td>30</td><td>X-006</td>
+                  <td>Mustaqillik MFY</td>
+                  <td><span class="badge badge-green">Faol</span></td>
+                  <td style="font-size:12px">Ayollar daftari</td>
+                  <td><span style="color:#F59E0B;font-weight:700">🪙 320</span></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"/></td>
+                  <td><div style="display:flex;align-items:center;gap:10px"><div class="resident-avatar" style="width:32px;height:32px;font-size:11px;border-radius:8px">TS</div> Toshmatov Sardor Mukhammadjonovich</div></td>
+                  <td style="color:#6B7280;font-size:12px">3****7890</td><td>46</td><td>X-007</td>
+                  <td>Do'stlik MFY</td>
+                  <td><span class="badge badge-green">Faol</span></td>
+                  <td style="color:#6B7280">—</td>
+                  <td><span style="color:#F59E0B;font-weight:700">🪙 410</span></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"/></td>
+                  <td><div style="display:flex;align-items:center;gap:10px"><div class="resident-avatar" style="width:32px;height:32px;font-size:11px;border-radius:8px">SN</div> Salimova Nilufar Bakhtiyorovna</div></td>
+                  <td style="color:#6B7280;font-size:12px">4****2345</td><td>35</td><td>X-008</td>
+                  <td>Navro'z MFY</td>
+                  <td><span class="badge badge-green">Faol</span></td>
+                  <td style="color:#6B7280">—</td>
+                  <td><span style="color:#F59E0B;font-weight:700">🪙 275</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== MUROJAATLAR =================== -->
+    <div id="page-murojaatlar" class="page">
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Murojaatlar</h1>
+            <p>MyGov, E-Mahalla va boshqa kanallardan kelgan barcha murojaatlar</p>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-outline" onclick="showToast('Eksport','Ma\'lumotlar eksport qilindi','success')">📥 Eksport</button>
+            <button class="btn btn-primary" onclick="showToast('Yangi Murojaat','Murojaat yaratish formasi ochildi','info')">+ Yangi murojaat</button>
+          </div>
+        </div>
+
+        <!-- Tab filters -->
+        <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm">Barchasi <span style="background:rgba(255,255,255,0.2);padding:1px 7px;border-radius:10px;margin-left:4px">8</span></button>
+          <button class="btn btn-outline btn-sm">Yangi <span style="background:rgba(59,130,246,0.1);color:#2563EB;padding:1px 7px;border-radius:10px;margin-left:4px">3</span></button>
+          <button class="btn btn-outline btn-sm">Jarayonda <span style="background:rgba(245,158,11,0.1);color:#D97706;padding:1px 7px;border-radius:10px;margin-left:4px">2</span></button>
+          <button class="btn btn-outline btn-sm">Hal qilingan <span style="background:rgba(16,185,129,0.1);color:#059669;padding:1px 7px;border-radius:10px;margin-left:4px">2</span></button>
+          <button class="btn btn-outline btn-sm">Rad etilgan <span style="background:rgba(239,68,68,0.1);color:#DC2626;padding:1px 7px;border-radius:10px;margin-left:4px">1</span></button>
+        </div>
+
+        <div class="search-filter-row">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-field" placeholder="Murojaat ID, mavzu yoki fuqaro..."/>
+          </div>
+          <button class="btn btn-outline">⚙️ Filtr</button>
+        </div>
+
+        <div class="card">
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr>
+                <th>ID</th><th>Mavzu</th><th>Fuqaro</th><th>Manba</th><th>Muhimlik</th><th>Mas'ul</th><th>Sana</th><th>Holat</th><th>Amal</th>
+              </tr></thead>
+              <tbody>
+                <tr>
+                  <td><b style="color:#4F46E5">M-2401</b></td>
+                  <td>Ko'cha yoritgichlari ishlamayapti</td>
+                  <td>Karimov Akmal</td>
+                  <td><span class="badge badge-blue">MyGov</span></td>
+                  <td><span class="badge badge-red">Yuqori</span></td>
+                  <td>Akmal Karimov</td>
+                  <td style="font-size:12px;color:#6B7280">Bugun, 09:24</td>
+                  <td><span class="badge badge-blue">Yangi</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="showToast('Ko\'rilmoqda','Murojaat tafsilotlari','info')">Ko'rish</button></td>
+                </tr>
+                <tr>
+                  <td><b style="color:#4F46E5">M-2402</b></td>
+                  <td>Suv bosimi past</td>
+                  <td>Yusupova Dilnoza</td>
+                  <td><span class="badge badge-blue">MyGov</span></td>
+                  <td><span class="badge badge-amber">O'rta</span></td>
+                  <td>Dilshod Yusupov</td>
+                  <td style="font-size:12px;color:#6B7280">Bugun, 08:15</td>
+                  <td><span class="badge badge-amber">Jarayonda</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="showToast('Ko\'rilmoqda','Murojaat tafsilotlari','info')">Ko'rish</button></td>
+                </tr>
+                <tr>
+                  <td><b style="color:#4F46E5">M-2403</b></td>
+                  <td>Yo'lda chuqur paydo bo'lgan</td>
+                  <td>Tursunov Jamshid</td>
+                  <td><span class="badge badge-violet">E-Mahalla</span></td>
+                  <td><span class="badge badge-red">Yuqori</span></td>
+                  <td>Nodira Tursunova</td>
+                  <td style="font-size:12px;color:#6B7280">Kecha, 16:42</td>
+                  <td><span class="badge badge-green">Hal qilindi</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="showToast('Ko\'rilmoqda','Murojaat tafsilotlari','info')">Ko'rish</button></td>
+                </tr>
+                <tr>
+                  <td><b style="color:#4F46E5">M-2404</b></td>
+                  <td>Pensiya hujjatlari</td>
+                  <td>Rahimova Zulfiya</td>
+                  <td><span class="badge badge-gray">Shaxsan</span></td>
+                  <td><span class="badge badge-gray">Past</span></td>
+                  <td>Sherzod Rahimov</td>
+                  <td style="font-size:12px;color:#6B7280">Kecha, 14:20</td>
+                  <td><span class="badge badge-amber">Jarayonda</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="showToast('Ko\'rilmoqda','Murojaat tafsilotlari','info')">Ko'rish</button></td>
+                </tr>
+                <tr>
+                  <td><b style="color:#4F46E5">M-2405</b></td>
+                  <td>Ish o'rni so'rovi</td>
+                  <td>Ismoilov Bekzod</td>
+                  <td><span class="badge badge-blue">MyGov</span></td>
+                  <td><span class="badge badge-amber">O'rta</span></td>
+                  <td>Gulnora Ismoilova</td>
+                  <td style="font-size:12px;color:#6B7280">Kecha, 11:05</td>
+                  <td><span class="badge badge-blue">Yangi</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="showToast('Ko\'rilmoqda','Murojaat tafsilotlari','info')">Ko'rish</button></td>
+                </tr>
+                <tr>
+                  <td><b style="color:#4F46E5">M-2406</b></td>
+                  <td>Bolalar bog'chasiga navbat</td>
+                  <td>Nazarova Madina</td>
+                  <td><span class="badge badge-violet">E-Mahalla</span></td>
+                  <td><span class="badge badge-amber">O'rta</span></td>
+                  <td>Bobur Toshmatov</td>
+                  <td style="font-size:12px;color:#6B7280">2 kun oldin</td>
+                  <td><span class="badge badge-green">Hal qilindi</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="showToast('Ko\'rilmoqda','Murojaat tafsilotlari','info')">Ko'rish</button></td>
+                </tr>
+                <tr>
+                  <td><b style="color:#4F46E5">M-2407</b></td>
+                  <td>Axlat olib ketilmagan</td>
+                  <td>Toshmatov Sardor</td>
+                  <td><span class="badge badge-gray">Telefon</span></td>
+                  <td><span class="badge badge-gray">Past</span></td>
+                  <td>Madina Salimova</td>
+                  <td style="font-size:12px;color:#6B7280">2 kun oldin</td>
+                  <td><span class="badge badge-red">Rad etildi</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="showToast('Ko\'rilmoqda','Murojaat tafsilotlari','info')">Ko'rish</button></td>
+                </tr>
+                <tr>
+                  <td><b style="color:#4F46E5">M-2408</b></td>
+                  <td>Ko'cha shovqin muammosi</td>
+                  <td>Nazarov Otabek</td>
+                  <td><span class="badge badge-blue">MyGov</span></td>
+                  <td><span class="badge badge-amber">O'rta</span></td>
+                  <td>Otabek Nazarov</td>
+                  <td style="font-size:12px;color:#6B7280">3 kun oldin</td>
+                  <td><span class="badge badge-blue">Yangi</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="showToast('Ko\'rilmoqda','Murojaat tafsilotlari','info')">Ko'rish</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== XODIMLAR =================== -->
+    <div id="page-xodimlar" class="page">
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Xodimlar va Rollar</h1>
+            <p>Raislar, kotiblar, faollar va inspektorlar</p>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Yangi Xodim','Yangi xodim qo\'shish formasi ochildi','info')">+ Yangi xodim</button>
+        </div>
+        <div class="grid-3">
+          <div class="card" style="padding:20px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#4F46E5,#7C3AED);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:16px">AK</div>
+              <div>
+                <h4 style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:700">Akmal Karimov</h4>
+                <p style="font-size:12px;color:#6B7280">Rais • Bog'ishamol MFY</p>
+              </div>
+              <div style="margin-left:auto;color:#F59E0B;font-weight:700">⭐ 4.8</div>
+            </div>
+            <div style="background:#F0F2FF;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <div><div style="font-size:10px;color:#6B7280;text-transform:uppercase;margin-bottom:2px">Bugun hal qildi</div><div style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;color:#10B981">12</div></div>
+              <button class="btn btn-outline btn-sm" onclick="showToast('Profil','Xodim profili ochildi','info')">Profil</button>
+            </div>
+          </div>
+          <div class="card" style="padding:20px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#4F46E5,#7C3AED);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:16px">DY</div>
+              <div>
+                <h4 style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:700">Dilshod Yusupov</h4>
+                <p style="font-size:12px;color:#6B7280">Rais • Chinobod MFY</p>
+              </div>
+              <div style="margin-left:auto;color:#F59E0B;font-weight:700">⭐ 4.3</div>
+            </div>
+            <div style="background:#F0F2FF;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <div><div style="font-size:10px;color:#6B7280;text-transform:uppercase;margin-bottom:2px">Bugun hal qildi</div><div style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;color:#10B981">8</div></div>
+              <button class="btn btn-outline btn-sm" onclick="showToast('Profil','Xodim profili ochildi','info')">Profil</button>
+            </div>
+          </div>
+          <div class="card" style="padding:20px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#4F46E5,#7C3AED);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:16px">NT</div>
+              <div>
+                <h4 style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:700">Nodira Tursunova</h4>
+                <p style="font-size:12px;color:#6B7280">Rais • Yangi Hayot MFY</p>
+              </div>
+              <div style="margin-left:auto;color:#F59E0B;font-weight:700">⭐ 4.9</div>
+            </div>
+            <div style="background:#F0F2FF;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <div><div style="font-size:10px;color:#6B7280;text-transform:uppercase;margin-bottom:2px">Bugun hal qildi</div><div style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;color:#10B981">15</div></div>
+              <button class="btn btn-outline btn-sm" onclick="showToast('Profil','Xodim profili ochildi','info')">Profil</button>
+            </div>
+          </div>
+          <div class="card" style="padding:20px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#10B981,#059669);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:16px">MH</div>
+              <div>
+                <h4 style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:700">Mavluda Hasanova</h4>
+                <p style="font-size:12px;color:#6B7280">Kotib • Bog'ishamol MFY</p>
+              </div>
+              <div style="margin-left:auto;color:#F59E0B;font-weight:700">⭐ 4.6</div>
+            </div>
+            <div style="background:#F0F2FF;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <div><div style="font-size:10px;color:#6B7280;text-transform:uppercase;margin-bottom:2px">Bugun hal qildi</div><div style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;color:#10B981">22</div></div>
+              <button class="btn btn-outline btn-sm" onclick="showToast('Profil','Xodim profili ochildi','info')">Profil</button>
+            </div>
+          </div>
+          <div class="card" style="padding:20px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#F59E0B,#D97706);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:16px">ZA</div>
+              <div>
+                <h4 style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:700">Zarina Akbarova</h4>
+                <p style="font-size:12px;color:#6B7280">Xotin-qizlar faoli • Yangi Hayot MFY</p>
+              </div>
+              <div style="margin-left:auto;color:#F59E0B;font-weight:700">⭐ 4.7</div>
+            </div>
+            <div style="background:#F0F2FF;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <div><div style="font-size:10px;color:#6B7280;text-transform:uppercase;margin-bottom:2px">Bugun hal qildi</div><div style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;color:#10B981">9</div></div>
+              <button class="btn btn-outline btn-sm" onclick="showToast('Profil','Xodim profili ochildi','info')">Profil</button>
+            </div>
+          </div>
+          <div class="card" style="padding:20px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#EF4444,#DC2626);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:16px">RO</div>
+              <div>
+                <h4 style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:700">Rustam Olimov</h4>
+                <p style="font-size:12px;color:#6B7280">Profilaktika inspektori • Olmazor MFY</p>
+              </div>
+              <div style="margin-left:auto;color:#F59E0B;font-weight:700">⭐ 4.2</div>
+            </div>
+            <div style="background:#F0F2FF;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <div><div style="font-size:10px;color:#6B7280;text-transform:uppercase;margin-bottom:2px">Bugun hal qildi</div><div style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;color:#10B981">6</div></div>
+              <button class="btn btn-outline btn-sm" onclick="showToast('Profil','Xodim profili ochildi','info')">Profil</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== AI =================== -->
+    <div id="page-ai" class="page">
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>✨ AI Yordamchi</h1>
+            <p>Proaktiv ogohlantirishlar va avtomatik xulosa-tahlillar</p>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Qisqartirilmoqda','100+ murojaat qisqartirilmoqda...','info')">✨ Bugungi 100+ murojaatni qisqartir</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <!-- Auto Summary -->
+            <div class="card" style="margin-bottom:20px">
+              <div class="card-header">
+                <div class="card-title">📋 Bugungi avtomatik xulosa</div>
+              </div>
+              <div class="card-body">
+                <div style="background:linear-gradient(135deg,rgba(79,70,229,0.05),rgba(124,58,237,0.05));border-radius:12px;padding:18px;border:1px solid rgba(79,70,229,0.1);margin-bottom:16px;line-height:1.7">
+                  <p><strong>Bugun jami 47 ta murojaat qabul qilindi</strong> — bu o'rtacha kunlik ko'rsatkichdan 23% yuqori. Murojaatlarning 38% i kommunal xizmatlarga (suv, yo'rug'lik, axlat), 24% i bandlik va ijtimoiy yordamga, 18% i hujjat rasmiylashtirishga tegishli.</p>
+                  <br>
+                  <p><strong>Diqqatni talab qiladi:</strong> Olmazor MFY (4-sektor) da kommunal shikoyatlar 14% ga oshdi. Xizmat ko'rsatuvchi tashkilot bilan bog'lanish tavsiya etiladi.</p>
+                  <br>
+                  <p><strong>Yutuq:</strong> Yangi Hayot MFY (3-sektor) bu hafta 187 ta murojaatni hal qildi va fuqarolar qoniqishi 91% ga yetdi.</p>
+                </div>
+                <div style="display:flex;gap:10px">
+                  <button class="btn btn-outline" onclick="showToast('PDF','Xulosa PDF yuklab olindi','success')">📄 PDF yuklab olish</button>
+                  <button class="btn btn-success" onclick="showToast('Yuborildi','Xulosa raisga yuborildi','success')">📤 Raisga yuborish</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Chat -->
+            <div class="ai-chat-wrap">
+              <div class="ai-chat-messages" id="ai-messages">
+                <div class="chat-msg">
+                  <div class="chat-avatar ai">✨</div>
+                  <div class="chat-bubble">Salom! Men SmartMahalla AI yordamchisiman. Murojaatlar, KPI yoki aholi bo'yicha savol bering.</div>
+                </div>
+              </div>
+              <div class="ai-chat-input">
+                <input type="text" id="ai-input" placeholder="Masalan: 'Bu hafta eng faol mahalla qaysi?'"/>
+                <button class="ai-send-btn" onclick="sendAIMessage()">➤</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Proactive Alerts -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">🔔 Proaktiv ogohlantirishlar</div></div>
+            <div class="card-body">
+              <div class="ai-alerts">
+                <div class="ai-alert red" style="margin-bottom:4px">
+                  <div class="ai-alert-title">⚠️ Ishsizlik darajasi oshdi</div>
+                  <div class="ai-alert-text">4-sektorda ishsizlik darajasi 5% ga oshdi. Tavsiya: Bandlik dasturini faollash va Temir daftarni yangilash.</div>
+                  <button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="showToast('Batafsil','Ma\'lumotlar yuklanmoqda','info')">Batafsil →</button>
+                </div>
+                <div class="ai-alert blue" style="margin-bottom:4px">
+                  <div class="ai-alert-title">📈 Murojaatlar oqimi yuqori</div>
+                  <div class="ai-alert-text">Bugun MyGov dan 47 ta yangi murojaat keldi. O'rtacha kunlik ko'rsatkichdan 23% yuqori.</div>
+                  <button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="showToast('Batafsil','Ma\'lumotlar yuklanmoqda','info')">Batafsil →</button>
+                </div>
+                <div class="ai-alert green" style="margin-bottom:4px">
+                  <div class="ai-alert-title">🏆 Yangi Hayot MFY yetakchi</div>
+                  <div class="ai-alert-text">Nodira Tursunova rahbarligidagi mahalla bu hafta 187 ta murojaatni hal qildi (+14%).</div>
+                  <button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="showToast('Batafsil','Ma\'lumotlar yuklanmoqda','info')">Batafsil →</button>
+                </div>
+                <div class="ai-alert amber">
+                  <div class="ai-alert-title">📉 Xizmat sifati pasaydi</div>
+                  <div class="ai-alert-text">Olmazor MFY da fuqarolar qoniqish darajasi 64% ga tushdi. Inspektor bilan suhbat tavsiya etiladi.</div>
+                  <button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="showToast('Batafsil','Ma\'lumotlar yuklanmoqda','info')">Batafsil →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== TOKENLAR =================== -->
+    <div id="page-tokenlar" class="page">
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Mahalla Tokenlari (MT)</h1>
+            <p>Faol fuqarolar uchun rag'batlantirish tizimi</p>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-outline" onclick="showToast('Token','Token berish/ayirish paneli ochildi','info')">🤝 Token berish / ayirish</button>
+            <button class="btn btn-primary" onclick="showToast('Yangi Qoida','Yangi token qoidasi formasi ochildi','info')">+ Yangi qoida</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-info"><label>Aylanmadagi Tokenlar</label><div class="stat-value" data-count="5330">0</div><div class="stat-change up">↑ Real-time</div></div>
+            <div class="stat-icon violet">🔄</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info"><label>Faol Foydalanuvchilar</label><div class="stat-value" data-count="8">0</div><div class="stat-change up">↑ 8 jami</div></div>
+            <div class="stat-icon green">⚡</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info"><label>Faol Qoidalar</label><div class="stat-value" data-count="5">0</div><div class="stat-change up">↑ 5 jami</div></div>
+            <div class="stat-icon amber">🏆</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info"><label>Shubhali Holatlar</label><div class="stat-value" data-count="0">0</div><div class="stat-change up">✓ Anti-fraud</div></div>
+            <div class="stat-icon indigo">⚠️</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">⚡ Avtomatik mukofot qoidalari</div></div>
+            <div class="card-body">
+              <div class="token-rule"><div class="token-rule-icon">⚡</div><div class="token-rule-info"><h5>Subbotnikda qatnashish</h5><p>Kunlik limit: 1 • subbotnik</p></div><div class="token-rule-points">+50 MT</div><div class="toggle on"></div></div>
+              <div class="token-rule"><div class="token-rule-icon">⚡</div><div class="token-rule-info"><h5>Murojaat qoldirish</h5><p>Kunlik limit: 3 • appeal_submit</p></div><div class="token-rule-points">+5 MT</div><div class="toggle on"></div></div>
+              <div class="token-rule"><div class="token-rule-icon">⚡</div><div class="token-rule-info"><h5>Qo'shni mahallaga yordam</h5><p>Kunlik limit: 2 • help_neighbor</p></div><div class="token-rule-points">+20 MT</div><div class="toggle on"></div></div>
+              <div class="token-rule"><div class="token-rule-icon">⚡</div><div class="token-rule-info"><h5>Bolalar tadbiriga ko'ngilli</h5><p>Kunlik limit: 1 • kids_volunteer</p></div><div class="token-rule-points">+30 MT</div><div class="toggle on"></div></div>
+              <div class="token-rule"><div class="token-rule-icon">⚡</div><div class="token-rule-info"><h5>Onlayn so'rovnomada qatnashish</h5><p>Kunlik limit: 5 • survey</p></div><div class="token-rule-points">+10 MT</div><div class="toggle on"></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🏆 Eng faol aholi</div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-primary btn-sm">Kunlik</button>
+                <button class="btn btn-outline btn-sm">Haftalik</button>
+                <button class="btn btn-outline btn-sm">Umumiy</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="leaderboard-item"><div class="lb-rank gold">1</div><div class="lb-avatar">AK</div><div class="lb-info"><h5>Akmal Karim...</h5><p>Yunusobod-12</p></div><span class="lb-badge lider">Lider</span><div class="lb-score">1240</div></div>
+              <div class="leaderboard-item"><div class="lb-rank silver">2</div><div class="lb-avatar">DY</div><div class="lb-info"><h5>Dilnoza Yusup...</h5><p>Chilonzor-3</p></div><span class="lb-badge faol">Faol</span><div class="lb-score">980</div></div>
+              <div class="leaderboard-item"><div class="lb-rank bronze">3</div><div class="lb-avatar">BT</div><div class="lb-info"><h5>Bekzod Tursu...</h5><p>Mirzo Ulug'bek-7</p></div><span class="lb-badge faol">Faol</span><div class="lb-score">870</div></div>
+              <div class="leaderboard-item"><div class="lb-rank normal">4</div><div class="lb-avatar">NA</div><div class="lb-info"><h5>Nargiza Ahme...</h5><p>Sergeli-1</p></div><span class="lb-badge faol">Faol</span><div class="lb-score">720</div></div>
+              <div class="leaderboard-item"><div class="lb-rank normal">5</div><div class="lb-avatar">SN</div><div class="lb-info"><h5>Sherzod Norq...</h5><p>Olmazor-4</p></div><span class="lb-badge faol">Faol</span><div class="lb-score">540</div></div>
+              <div class="leaderboard-item"><div class="lb-rank normal">6</div><div class="lb-avatar">MS</div><div class="lb-info"><h5>Munira Saidova</h5><p>Yashnobod-9</p></div><span class="lb-badge oddiy">Oddiy</span><div class="lb-score">410</div></div>
+              <div class="leaderboard-item"><div class="lb-rank normal">7</div><div class="lb-avatar">JR</div><div class="lb-info"><h5>Jasur Rahimov</h5><p>Yakkasaroy-2</p></div><span class="lb-badge oddiy">Oddiy</span><div class="lb-score">320</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== KPI =================== -->
+    <div id="page-kpi" class="page">
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Mahalla KPI Reytingi</h1>
+            <p>Hal qilish tezligi, fuqaro qoniqishi va loyiha ishtiroki asosida</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">📊 Salomatlik reytingi</div></div>
+            <div class="card-body" id="kpi-list"></div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header"><div class="card-title">🏆 Top 3 mahalla</div></div>
+              <div class="card-body">
+                <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-weight:600">1. Yangi Hayot MFY</span><span style="font-family:'Outfit',sans-serif;font-weight:800;color:#10B981">91</span></div><div class="progress-bar"><div class="progress-fill" data-width="91" style="width:0;background:#10B981"></div></div></div>
+                <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-weight:600">2. Navro'z MFY</span><span style="font-family:'Outfit',sans-serif;font-weight:800;color:#10B981">88</span></div><div class="progress-bar"><div class="progress-fill" data-width="88" style="width:0;background:#10B981"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-weight:600">3. Bog'ishamol MFY</span><span style="font-family:'Outfit',sans-serif;font-weight:800;color:#10B981">87</span></div><div class="progress-bar"><div class="progress-fill" data-width="87" style="width:0;background:#10B981"></div></div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">📈 Umumiy statistika</div></div>
+              <div class="card-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                  <div style="text-align:center;padding:14px;background:#F0F2FF;border-radius:12px"><div style="font-size:11px;color:#6B7280;text-transform:uppercase;margin-bottom:4px">O'rtacha ball</div><div style="font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;color:#4F46E5">79.5</div></div>
+                  <div style="text-align:center;padding:14px;background:#F0F2FF;border-radius:12px"><div style="font-size:11px;color:#6B7280;text-transform:uppercase;margin-bottom:4px">O'sish</div><div style="font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;color:#10B981">+3.2</div></div>
+                  <div style="text-align:center;padding:14px;background:#F0F2FF;border-radius:12px"><div style="font-size:11px;color:#6B7280;text-transform:uppercase;margin-bottom:4px">Eng yuqori</div><div style="font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;color:#10B981">91</div></div>
+                  <div style="text-align:center;padding:14px;background:#F0F2FF;border-radius:12px"><div style="font-size:11px;color:#6B7280;text-transform:uppercase;margin-bottom:4px">Eng past</div><div style="font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;color:#EF4444">64</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== INTEGRATSIYA =================== -->
+    <div id="page-integratsiya" class="page">
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Tashqi integratsiyalar</h1>
+            <p>MyGov, E-Mahalla, OneID va boshqa davlat tizimlari</p>
+          </div>
+          <button class="btn btn-outline" onclick="showToast('Yangi Ulash','Yangi integratsiya ulash paneli ochildi','info')">🔗 Yangi ulash</button>
+        </div>
+        <div class="integration-grid">
+          <div class="integration-card">
+            <div class="integration-top">
+              <div class="integration-logo mygov">MY</div>
+              <span class="status-pulse"><div class="pulse-dot"></div> Faol</span>
+            </div>
+            <h3>MyGov.uz</h3>
+            <p>Davlat xizmatlari portali</p>
+            <div class="integration-stats">
+              <div class="integration-stat"><label>Ma'lumotlar</label><span>1 247</span></div>
+              <div class="integration-stat"><label>Oxirgi sinx</label><span style="font-size:12px;font-weight:500;color:#6B7280">2 daqiqa oldin</span></div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="showToast('Yangilanmoqda','MyGov ma\'lumotlari sinxronlanmoqda','info')">🔄 Yangilash</button>
+          </div>
+          <div class="integration-card">
+            <div class="integration-top">
+              <div class="integration-logo emahalla">E-</div>
+              <span class="status-pulse"><div class="pulse-dot"></div> Faol</span>
+            </div>
+            <h3>E-Mahalla</h3>
+            <p>Mahalla raqamli platformasi</p>
+            <div class="integration-stats">
+              <div class="integration-stat"><label>Ma'lumotlar</label><span>856</span></div>
+              <div class="integration-stat"><label>Oxirgi sinx</label><span style="font-size:12px;font-weight:500;color:#6B7280">5 daqiqa oldin</span></div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="showToast('Yangilanmoqda','E-Mahalla ma\'lumotlari sinxronlanmoqda','info')">🔄 Yangilash</button>
+          </div>
+          <div class="integration-card">
+            <div class="integration-top">
+              <div class="integration-logo oneid">ON</div>
+              <span class="status-pulse"><div class="pulse-dot"></div> Faol</span>
+            </div>
+            <h3>OneID</h3>
+            <p>Yagona identifikatsiya</p>
+            <div class="integration-stats">
+              <div class="integration-stat"><label>Ma'lumotlar</label><span>4 820</span></div>
+              <div class="integration-stat"><label>Oxirgi sinx</label><span style="font-size:12px;font-weight:500;color:#6B7280">1 daqiqa oldin</span></div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="showToast('Yangilanmoqda','OneID ma\'lumotlari sinxronlanmoqda','info')">🔄 Yangilash</button>
+          </div>
+          <div class="integration-card">
+            <div class="integration-top">
+              <div class="integration-logo soliq">SO</div>
+              <span class="status-pulse"><div class="pulse-dot syncing"></div> Sinxron</span>
+            </div>
+            <h3>Soliq.uz</h3>
+            <p>Soliq xizmati</p>
+            <div class="integration-stats">
+              <div class="integration-stat"><label>Ma'lumotlar</label><span>312</span></div>
+              <div class="integration-stat"><label>Oxirgi sinx</label><span style="font-size:12px;font-weight:500;color:#3B82F6">Sinxronlanmoqda...</span></div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="showToast('Sinxronlash','Soliq.uz sinxronizatsiyasi boshlandi','info')">🔄 Yangilash</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== SOZLAMALAR =================== -->
+    <div id="page-sozlamalar" class="page">
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-title"><h1>Sozlamalar</h1><p>Profil, xabarlar va tizim sozlamalari</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">👤 Profil ma'lumotlari</div></div>
+            <div class="card-body">
+              <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+                <div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#4F46E5,#7C3AED);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:22px">IS</div>
+                <div><h3 style="font-family:'Outfit',sans-serif;font-size:17px;font-weight:700">isk Foydalanuvchi</h3><p style="color:#6B7280;font-size:13px">Administrator • Toshkent</p></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div><label style="font-size:11px;color:#6B7280;text-transform:uppercase;display:block;margin-bottom:4px">Ism</label><input type="text" value="isk Foydalanuvchi" style="width:100%;padding:10px 14px;border:1.5px solid rgba(79,70,229,0.15);border-radius:10px;font-size:13.5px;outline:none;font-family:'Noto Sans',sans-serif"/></div>
+                <div><label style="font-size:11px;color:#6B7280;text-transform:uppercase;display:block;margin-bottom:4px">Email</label><input type="email" value="admin@smartmahalla.uz" style="width:100%;padding:10px 14px;border:1.5px solid rgba(79,70,229,0.15);border-radius:10px;font-size:13.5px;outline:none;font-family:'Noto Sans',sans-serif"/></div>
+                <button class="btn btn-primary" onclick="showToast('Saqlandi','Profil ma\'lumotlari yangilandi','success')">Saqlash</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">🌐 Til va ko'rinish</div></div>
+            <div class="card-body">
+              <div style="margin-bottom:16px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px">Interfeys tili</label>
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn-primary btn-sm">O'zbek</button>
+                  <button class="btn btn-outline btn-sm">Русский</button>
+                  <button class="btn btn-outline btn-sm">English</button>
+                </div>
+              </div>
+              <div style="margin-bottom:16px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px">Mavzu</label>
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn-primary btn-sm">☀️ Yorug'</button>
+                  <button class="btn btn-outline btn-sm">🌙 Qorong'u</button>
+                </div>
+              </div>
+              <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px">Xabarnomalar</label>
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <label style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:#F0F2FF;border-radius:10px;cursor:pointer"><span style="font-size:13px">Yangi murojaatlar</span><div class="toggle on"></div></label>
+                  <label style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:#F0F2FF;border-radius:10px;cursor:pointer"><span style="font-size:13px">AI ogohlantirishlar</span><div class="toggle on"></div></label>
+                  <label style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:#F0F2FF;border-radius:10px;cursor:pointer"><span style="font-size:13px">Token yangiliklari</span><div class="toggle"></div></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script src="script.js"></script>
+</body>
+</html>
