@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RENNESANS O'quv Markazi — Bilim kelajak kaliti. Matematika, Ingliz tili, Fizika, Kimyo va boshqa fanlar bo'yicha professional ta'lim. Toshkent.">
+<meta name="keywords" content="o'quv markaz, repetitor, matematika, ingliz tili, fizika, kimyo, toshkent, RENNESANS">
+<meta property="og:title" content="RENNESANS — O'quv Markazi">
+<meta property="og:description" content="Bilim kelajak kaliti. 10 yillik tajriba, 2000+ bitiruvchi.">
+<title>RENNESANS — O'quv Markazi | Bilim Kelajak Kaliti</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════
+   ROOT VARIABLES
+═══════════════════════════════ */
+:root {
+  --gold:        #F5A623;
+  --gold-2:      #FFD580;
+  --gold-dark:   #C47F0F;
+  --gold-dim:    rgba(245,166,35,0.12);
+  --navy:        #0D1B2A;
+  --navy-2:      #1A2E42;
+  --navy-3:      #243B55;
+  --sky:         #4A90D9;
+  --sky-2:       #7AB8F5;
+  --cream:       #FFFDF5;
+  --cream-2:     #FFF8E8;
+  --white:       #FFFFFF;
+  --txt:         #0D1B2A;
+  --txt-2:       #3D5166;
+  --txt-3:       #6B84A0;
+  --border:      rgba(13,27,42,0.08);
+  --border-gold: rgba(245,166,35,0.2);
+  --sh-sm:  0 2px 12px rgba(13,27,42,0.07);
+  --sh-md:  0 8px 40px rgba(13,27,42,0.11);
+  --sh-lg:  0 24px 80px rgba(13,27,42,0.16);
+  --sh-xl:  0 40px 120px rgba(13,27,42,0.22);
+  --r:   16px;
+  --r-s: 10px;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ═══════════════════════════════
+   RESET & BASE
+═══════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--txt);overflow-x:hidden;line-height:1.6;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:inherit;border:none;background:none;}
+ul{list-style:none;}
+input,select,textarea{font-family:inherit;outline:none;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--cream-2);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:99px;}
+
+/* ═══════════════════════════════
+   UTILITIES
+═══════════════════════════════ */
+.container{max-width:1180px;margin:0 auto;padding:0 28px;}
+.container-wide{max-width:1400px;margin:0 auto;padding:0 28px;}
+
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease);}
+.reveal-left.in{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease);}
+.reveal-right.in{opacity:1;transform:translateX(0);}
+
+/* Delay helpers */
+.d1{transition-delay:0.1s;} .d2{transition-delay:0.2s;}
+.d3{transition-delay:0.3s;} .d4{transition-delay:0.4s;}
+.d5{transition-delay:0.5s;} .d6{transition-delay:0.6s;}
+
+.section-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dark);background:var(--gold-dim);border:1px solid var(--border-gold);padding:7px 16px;border-radius:99px;margin-bottom:14px;}
+.section-eyebrow i{font-size:10px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,50px);font-weight:900;color:var(--navy);line-height:1.12;margin-bottom:16px;}
+.section-title em{color:var(--gold);font-style:normal;}
+.section-title.light{color:var(--white);}
+.section-lead{font-size:16px;color:var(--txt-2);line-height:1.75;max-width:560px;}
+.section-lead.center{text-align:center;margin:0 auto;}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:14px;padding:13px 26px;border-radius:99px;transition:all 0.28s var(--ease);white-space:nowrap;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--navy);box-shadow:0 6px 22px rgba(245,166,35,0.38);}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(245,166,35,0.52);}
+.btn-outline{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.25);}
+.btn-outline:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.5);}
+.btn-navy{background:var(--navy);color:var(--white);box-shadow:0 6px 22px rgba(13,27,42,0.25);}
+.btn-navy:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(13,27,42,0.35);}
+.btn-ghost{color:var(--txt-2);border:1.5px solid var(--border);background:var(--white);}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-dark);}
+.btn-lg{padding:16px 34px;font-size:15px;}
+
+/* ═══════════════════════════════
+   TOPBAR
+═══════════════════════════════ */
+.topbar{background:var(--navy);padding:9px 0;}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.topbar-left{display:flex;align-items:center;gap:20px;}
+.topbar-item{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(255,255,255,0.5);}
+.topbar-item i{color:var(--gold);font-size:11px;}
+.topbar-item span{color:rgba(255,255,255,0.75);}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.topbar-social{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);font-size:12px;transition:all 0.25s;}
+.topbar-social:hover{background:rgba(245,166,35,0.15);color:var(--gold);}
+.topbar-admin-btn{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:rgba(255,255,255,0.3);padding:4px 12px;border-radius:99px;border:1px solid rgba(255,255,255,0.08);transition:all 0.25s;letter-spacing:0.5px;cursor:pointer;}
+.topbar-admin-btn:hover{color:var(--gold);border-color:rgba(245,166,35,0.3);}
+
+/* ═══════════════════════════════
+   NAVBAR
+═══════════════════════════════ */
+.navbar{position:sticky;top:0;z-index:500;background:rgba(255,253,245,0.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);transition:all 0.3s;}
+.navbar.scrolled{box-shadow:var(--sh-md);}
+.nav-inner{display:flex;align-items:center;height:70px;gap:28px;}
+.nav-logo{display:flex;align-items:center;gap:11px;flex-shrink:0;}
+.nav-logo-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:20px;color:var(--navy);box-shadow:0 4px 16px rgba(245,166,35,0.4);}
+.nav-logo-name{font-family:'Playfair Display',serif;font-weight:900;font-size:17px;color:var(--navy);letter-spacing:2px;display:block;line-height:1;}
+.nav-logo-sub{font-size:9px;color:var(--txt-3);letter-spacing:1.5px;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;}
+.nav-link{font-size:13.5px;font-weight:500;color:var(--txt-2);padding:7px 13px;border-radius:8px;transition:all 0.22s;position:relative;}
+.nav-link:hover,.nav-link.active{color:var(--navy);background:var(--gold-dim);}
+.nav-link.active::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--gold);}
+.nav-actions{display:flex;align-items:center;gap:10px;margin-left:12px;}
+.nav-phone{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--txt);padding:8px 14px;border-radius:99px;border:1.5px solid var(--border);transition:all 0.25s;}
+.nav-phone:hover{border-color:var(--gold);color:var(--gold-dark);}
+.nav-phone i{color:var(--gold);font-size:12px;}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--navy);font-weight:700;font-size:13px;padding:10px 22px;border-radius:99px;box-shadow:0 4px 16px rgba(245,166,35,0.35);transition:all 0.28s;}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,166,35,0.48);}
+.nav-burger{display:none;width:38px;height:38px;border-radius:9px;background:var(--gold-dim);align-items:center;justify-content:center;color:var(--navy);font-size:16px;}
+
+/* Mobile nav */
+.mobile-nav{display:none;position:fixed;inset:0;z-index:999;background:var(--navy);flex-direction:column;padding:32px 28px;}
+.mobile-nav.open{display:flex;}
+.mn-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;}
+.mn-close{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);font-size:16px;}
+.mn-links{display:flex;flex-direction:column;gap:4px;flex:1;}
+.mn-link{font-size:17px;font-weight:600;color:rgba(255,255,255,0.6);padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:space-between;}
+.mn-link:hover{color:var(--gold);}
+.mn-footer{padding-top:24px;display:flex;flex-direction:column;gap:12px;}
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+.hero{position:relative;min-height:100vh;background:linear-gradient(145deg,var(--navy) 0%,#0E2035 55%,#142840 100%);display:flex;align-items:center;overflow:hidden;padding-top:0;}
+
+/* Animated bg */
+.hero-bg{position:absolute;inset:0;pointer-events:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,166,35,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(245,166,35,0.035) 1px,transparent 1px);background-size:52px 52px;animation:gridPan 30s linear infinite;}
+@keyframes gridPan{0%{background-position:0 0;}100%{background-position:52px 52px;}}
+.hero-orb-1{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,0.1) 0%,transparent 65%);top:-200px;right:-180px;animation:orbDrift 20s ease-in-out infinite;}
+.hero-orb-2{position:absolute;width:450px;height:450px;border-radius:50%;background:radial-gradient(circle,rgba(74,144,217,0.09) 0%,transparent 65%);bottom:-100px;left:-80px;animation:orbDrift 26s ease-in-out infinite reverse;}
+.hero-orb-3{position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,0.06) 0%,transparent 65%);top:35%;left:18%;animation:orbDrift 16s ease-in-out infinite;}
+@keyframes orbDrift{0%,100%{transform:translate(0,0);}33%{transform:translate(24px,-18px);}66%{transform:translate(-18px,24px);}}
+
+/* Noise overlay */
+.hero-noise{position:absolute;inset:0;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");}
+
+.hero-inner{position:relative;z-index:2;width:100%;padding:120px 0 80px;}
+.hero-container{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+
+/* Hero left */
+.hero-left{}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.25);color:var(--gold);font-size:12px;font-weight:700;padding:7px 16px;border-radius:99px;margin-bottom:28px;letter-spacing:0.5px;animation:fadeUp 0.7s var(--ease) 0.1s both;}
+.hero-tag-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:tagPulse 1.8s infinite;}
+@keyframes tagPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.8);}}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(42px,5.5vw,76px);font-weight:900;color:var(--white);line-height:1.07;margin-bottom:22px;animation:fadeUp 0.7s var(--ease) 0.2s both;}
+.hero-h1 .line-gold{color:var(--gold);}
+.hero-h1 .line-italic{font-style:italic;color:rgba(255,255,255,0.7);}
+.hero-desc{font-size:16px;color:rgba(255,255,255,0.6);line-height:1.8;max-width:480px;margin-bottom:36px;animation:fadeUp 0.7s var(--ease) 0.3s both;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px;animation:fadeUp 0.7s var(--ease) 0.4s both;}
+
+/* Hero stats row */
+.hero-stats{display:flex;align-items:center;gap:0;animation:fadeUp 0.7s var(--ease) 0.5s both;}
+.hero-stat{text-align:center;padding:0 24px;}
+.hero-stat:first-child{padding-left:0;}
+.hero-stat-val{font-family:'Space Mono',monospace;font-size:30px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:4px;}
+.hero-stat-key{font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;}
+.hero-stat-div{width:1px;height:36px;background:rgba(255,255,255,0.1);}
+
+/* Hero right — visual card */
+.hero-right{position:relative;animation:fadeUp 0.8s var(--ease) 0.35s both;}
+.hero-visual-card{background:rgba(255,255,255,0.04);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:28px;box-shadow:0 32px 80px rgba(0,0,0,0.35);position:relative;overflow:hidden;}
+.hero-visual-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--sky),var(--gold));}
+
+.hvc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+.hvc-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--white);}
+.hvc-live{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,0.4);}
+.hvc-dot{width:7px;height:7px;border-radius:50%;background:#34D399;animation:livePulse 1.5s infinite;}
+@keyframes livePulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+/* Mini course list inside card */
+.hvc-courses{display:flex;flex-direction:column;gap:10px;margin-bottom:22px;}
+.hvc-course{display:flex;align-items:center;gap:12px;padding:11px 14px;background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.06);transition:all 0.25s;cursor:pointer;}
+.hvc-course:hover{background:rgba(245,166,35,0.08);border-color:rgba(245,166,35,0.2);}
+.hvc-course-emoji{font-size:20px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.05);border-radius:9px;flex-shrink:0;}
+.hvc-course-info{flex:1;min-width:0;}
+.hvc-course-name{font-size:13px;font-weight:600;color:var(--white);}
+.hvc-course-meta{font-size:11px;color:rgba(255,255,255,0.35);}
+.hvc-course-price{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--gold);white-space:nowrap;}
+
+/* Progress bars */
+.hvc-progress{margin-bottom:18px;}
+.hvc-progress-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.hvc-progress-name{font-size:11px;color:rgba(255,255,255,0.5);}
+.hvc-progress-val{font-family:'Space Mono',monospace;font-size:10px;color:var(--gold);}
+.hvc-bar{height:5px;background:rgba(255,255,255,0.07);border-radius:99px;overflow:hidden;}
+.hvc-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--sky));}
+
+.hvc-badge-row{display:flex;gap:8px;flex-wrap:wrap;}
+.hvc-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;font-size:11px;font-weight:600;background:rgba(52,211,153,0.12);color:#34D399;border:1px solid rgba(52,211,153,0.2);}
+
+/* Floating cards */
+.float-card{position:absolute;background:rgba(255,253,245,0.97);border-radius:12px;padding:12px 16px;box-shadow:var(--sh-lg);border:1px solid var(--border);display:flex;align-items:center;gap:10px;animation:floatCard 4s ease-in-out infinite;}
+.float-card-1{top:-24px;right:-24px;animation-delay:0s;}
+.float-card-2{bottom:-20px;left:-24px;animation-delay:2s;}
+@keyframes floatCard{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.fc-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.fc-icon.gold{background:rgba(245,166,35,0.15);color:var(--gold);}
+.fc-icon.green{background:rgba(52,211,153,0.15);color:#10B981;}
+.fc-val{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--navy);line-height:1;}
+.fc-key{font-size:10px;color:var(--txt-3);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* Scroll hint */
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,0.25);font-size:11px;letter-spacing:1px;text-transform:uppercase;}
+.scroll-arrow{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;animation:scrollBounce 2s infinite;}
+@keyframes scrollBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+/* ═══════════════════════════════
+   TRUST BAR
+═══════════════════════════════ */
+.trust-bar{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;}
+.trust-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--txt-2);}
+.trust-item i{font-size:16px;color:var(--gold);}
+.trust-divider{width:1px;height:20px;background:var(--border);}
+
+/* ═══════════════════════════════
+   ABOUT SECTION
+═══════════════════════════════ */
+.about-section{padding:110px 0;background:var(--cream);}
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center;}
+
+.about-image-wrap{position:relative;}
+.about-image-main{background:linear-gradient(135deg,var(--navy),var(--navy-2));border-radius:24px;height:480px;display:flex;align-items:center;justify-content:center;font-size:80px;position:relative;overflow:hidden;box-shadow:var(--sh-xl);}
+.about-image-main::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(245,166,35,0.1) 0%,transparent 60%);}
+.about-accent-card{position:absolute;bottom:-24px;right:-24px;background:var(--white);border-radius:16px;padding:18px 22px;box-shadow:var(--sh-lg);border:1px solid var(--border);}
+.aac-num{font-family:'Space Mono',monospace;font-size:32px;font-weight:700;color:var(--gold);line-height:1;}
+.aac-label{font-size:12px;color:var(--txt-3);margin-top:3px;}
+.about-badge-card{position:absolute;top:-18px;left:-18px;background:var(--gold);border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(245,166,35,0.4);}
+.abc-icon{font-size:22px;margin-bottom:4px;}
+.abc-text{font-size:11px;font-weight:700;color:var(--navy);}
+
+.about-content{}
+.about-lead{font-size:17px;font-weight:500;color:var(--navy);line-height:1.7;margin-bottom:16px;}
+.about-text{font-size:15px;color:var(--txt-2);line-height:1.85;margin-bottom:32px;}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:36px;}
+.about-feat{display:flex;align-items:flex-start;gap:10px;padding:14px;background:var(--white);border-radius:12px;border:1px solid var(--border);transition:all 0.25s;}
+.about-feat:hover{border-color:var(--gold);box-shadow:var(--sh-sm);}
+.af-icon{width:32px;height:32px;border-radius:8px;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--gold);flex-shrink:0;margin-top:1px;}
+.af-text{font-size:13px;font-weight:600;color:var(--navy);line-height:1.4;}
+
+/* ═══════════════════════════════
+   NUMBERS SECTION
+═══════════════════════════════ */
+.numbers-section{padding:80px 0;background:var(--navy);position:relative;overflow:hidden;}
+.numbers-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(245,166,35,0.07) 0%,transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(74,144,217,0.06) 0%,transparent 55%);}
+.numbers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;z-index:2;}
+.number-item{padding:32px 24px;text-align:center;border-right:1px solid rgba(255,255,255,0.07);}
+.number-item:last-child{border-right:none;}
+.num-val{font-family:'Space Mono',monospace;font-size:48px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:6px;}
+.num-suffix{font-size:28px;color:var(--gold-2);}
+.num-label{font-size:13px;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:1px;}
+.num-sublabel{font-size:12px;color:rgba(255,255,255,0.25);margin-top:3px;}
+
+/* ═══════════════════════════════
+   COURSES SECTION
+═══════════════════════════════ */
+.courses-section{padding:110px 0;background:var(--white);}
+.courses-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;gap:20px;}
+.courses-header-left{}
+.courses-filter-tabs{display:flex;gap:8px;flex-wrap:wrap;}
+.cft{padding:8px 18px;border-radius:99px;font-size:13px;font-weight:600;background:transparent;border:1.5px solid var(--border);color:var(--txt-2);cursor:pointer;transition:all 0.22s;}
+.cft:hover{border-color:var(--gold);color:var(--gold-dark);}
+.cft.active{background:var(--gold);border-color:var(--gold);color:var(--navy);box-shadow:0 4px 14px rgba(245,166,35,0.32);}
+
+.courses-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.course-card{background:var(--cream);border-radius:var(--r);border:1.5px solid var(--border);overflow:hidden;transition:all 0.3s var(--ease);cursor:pointer;}
+.course-card:hover{transform:translateY(-6px);box-shadow:var(--sh-lg);border-color:var(--border-gold);}
+.course-card.hide{display:none;}
+.course-thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;}
+.course-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(13,27,42,0.06));}
+.course-body{padding:18px;}
+.course-tag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:3px 9px;border-radius:99px;margin-bottom:8px;}
+.course-name{font-weight:700;font-size:15px;color:var(--navy);margin-bottom:5px;}
+.course-teacher{font-size:12px;color:var(--txt-3);display:flex;align-items:center;gap:5px;margin-bottom:14px;}
+.course-teacher i{color:var(--gold);font-size:10px;}
+.course-stats{display:flex;gap:14px;margin-bottom:14px;}
+.cs-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txt-3);}
+.cs-item i{font-size:10px;color:var(--gold);}
+.course-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border);}
+.course-price{font-family:'Space Mono',monospace;}
+.cp-val{font-size:14px;font-weight:700;color:var(--navy);}
+.cp-unit{font-size:10px;color:var(--txt-3);}
+.course-enroll{font-size:12px;font-weight:700;background:var(--gold-dim);color:var(--gold-dark);padding:7px 14px;border-radius:99px;border:1px solid var(--border-gold);transition:all 0.22s;}
+.course-enroll:hover{background:var(--gold);color:var(--navy);}
+
+/* ═══════════════════════════════
+   TEACHERS SECTION
+═══════════════════════════════ */
+.teachers-section{padding:110px 0;background:var(--cream);}
+.teachers-header{text-align:center;margin-bottom:56px;}
+.teachers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.teacher-card{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:32px;text-align:center;transition:all 0.3s var(--ease);cursor:default;}
+.teacher-card:hover{transform:translateY(-6px);box-shadow:var(--sh-lg);border-color:var(--border-gold);}
+.tc-avatar-wrap{position:relative;display:inline-block;margin-bottom:18px;}
+.tc-avatar{width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:28px;color:var(--white);margin:0 auto;position:relative;z-index:1;}
+.tc-ring{position:absolute;inset:-5px;border-radius:50%;border:2px dashed rgba(245,166,35,0.3);animation:ringRotate 12s linear infinite;}
+@keyframes ringRotate{to{transform:rotate(360deg);}}
+.tc-rating{position:absolute;bottom:-6px;right:-6px;background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;border:2px solid var(--white);display:flex;align-items:center;gap:3px;z-index:2;}
+.tc-name{font-weight:700;font-size:17px;color:var(--navy);margin-bottom:4px;}
+.tc-subject{font-size:13px;color:var(--txt-3);margin-bottom:8px;}
+.tc-exp{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--sky);margin-bottom:16px;}
+.tc-bio{font-size:13px;color:var(--txt-2);line-height:1.65;margin-bottom:18px;padding-top:16px;border-top:1px solid var(--border);}
+.tc-stats{display:flex;justify-content:center;gap:24px;}
+.tc-stat{text-align:center;}
+.tc-stat-val{font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--navy);}
+.tc-stat-key{font-size:10px;color:var(--txt-3);}
+
+/* ═══════════════════════════════
+   ACHIEVEMENTS SECTION
+═══════════════════════════════ */
+.ach-section{padding:110px 0;background:var(--navy);position:relative;overflow:hidden;}
+.ach-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 40%,rgba(245,166,35,0.1) 0%,transparent 55%),radial-gradient(ellipse at 85% 60%,rgba(74,144,217,0.07) 0%,transparent 55%);}
+.ach-section .container{position:relative;z-index:2;}
+.ach-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;gap:20px;}
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:56px;}
+.ach-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:var(--r);padding:26px;transition:all 0.3s;}
+.ach-card:hover{background:rgba(245,166,35,0.07);border-color:rgba(245,166,35,0.25);transform:translateY(-4px);}
+.ach-medal{font-size:30px;margin-bottom:12px;}
+.ach-name{font-weight:700;font-size:16px;color:var(--white);margin-bottom:3px;}
+.ach-subject{font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:12px;}
+.ach-result{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--navy);font-size:11px;font-weight:700;padding:5px 13px;border-radius:99px;}
+.ach-year{font-size:11px;color:rgba(255,255,255,0.3);margin-top:8px;}
+
+.ach-counters{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.07);border-radius:var(--r);overflow:hidden;}
+.ach-counter{background:rgba(255,255,255,0.03);padding:28px;text-align:center;}
+.acn-val{font-family:'Space Mono',monospace;font-size:38px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:6px;}
+.acn-label{font-size:12px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;}
+
+/* ═══════════════════════════════
+   NEWS SECTION
+═══════════════════════════════ */
+.news-section{padding:110px 0;background:var(--white);}
+.news-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;margin-top:48px;}
+.news-featured{background:var(--cream);border-radius:var(--r);border:1.5px solid var(--border);overflow:hidden;transition:all 0.3s;cursor:pointer;}
+.news-featured:hover{box-shadow:var(--sh-lg);border-color:var(--border-gold);}
+.news-featured-thumb{height:240px;display:flex;align-items:center;justify-content:center;font-size:72px;background:linear-gradient(135deg,var(--navy-2),var(--navy-3));position:relative;}
+.news-featured-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(13,27,42,0.5),transparent);}
+.news-featured-body{padding:24px;}
+.news-tag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:4px 11px;border-radius:99px;margin-bottom:10px;background:var(--gold-dim);color:var(--gold-dark);border:1px solid var(--border-gold);}
+.news-date{font-size:11px;color:var(--txt-3);margin-bottom:8px;}
+.news-title{font-family:'Playfair Display',serif;font-weight:700;font-size:20px;color:var(--navy);line-height:1.4;margin-bottom:10px;}
+.news-desc{font-size:14px;color:var(--txt-2);line-height:1.7;}
+.news-list{display:flex;flex-direction:column;gap:14px;}
+.news-item{display:flex;gap:14px;padding:16px;background:var(--cream);border-radius:var(--r-s);border:1.5px solid var(--border);cursor:pointer;transition:all 0.25s;}
+.news-item:hover{border-color:var(--border-gold);box-shadow:var(--sh-sm);}
+.news-item-thumb{width:70px;height:70px;border-radius:10px;background:linear-gradient(135deg,var(--navy-2),var(--navy-3));display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;}
+.news-item-body{flex:1;min-width:0;}
+.ni-tag{font-size:10px;font-weight:700;color:var(--gold-dark);margin-bottom:4px;}
+.ni-title{font-weight:700;font-size:14px;color:var(--navy);line-height:1.35;margin-bottom:4px;}
+.ni-date{font-size:11px;color:var(--txt-3);}
+
+/* ═══════════════════════════════
+   QUIZ SECTION
+═══════════════════════════════ */
+.quiz-section{padding:110px 0;background:var(--cream-2);}
+.quiz-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start;}
+.quiz-info{}
+.quiz-desc{font-size:15px;color:var(--txt-2);line-height:1.8;margin-bottom:28px;}
+.quiz-benefits{display:flex;flex-direction:column;gap:12px;}
+.qb-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--navy);font-weight:500;}
+.qb-item i{width:22px;height:22px;border-radius:6px;background:var(--gold-dim);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+
+.quiz-box{background:var(--white);border-radius:20px;border:1.5px solid var(--border);box-shadow:var(--sh-md);overflow:hidden;}
+.qbox-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.qbox-tabs{display:flex;gap:6px;flex-wrap:wrap;}
+.qbox-tab{font-size:12px;font-weight:700;padding:6px 13px;border-radius:99px;border:1.5px solid var(--border);color:var(--txt-2);cursor:pointer;transition:all 0.2s;}
+.qbox-tab.active{background:var(--gold);border-color:var(--gold);color:var(--navy);}
+.qbox-prog-wrap{display:flex;align-items:center;gap:10px;}
+.qbox-prog-bar{width:100px;height:5px;background:var(--border);border-radius:99px;overflow:hidden;}
+.qbox-prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--sky));border-radius:99px;transition:width 0.4s;}
+.qbox-prog-txt{font-family:'Space Mono',monospace;font-size:10px;color:var(--txt-3);white-space:nowrap;}
+.qbox-body{padding:28px 24px;min-height:260px;}
+.q-num{font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.q-text{font-size:16px;font-weight:700;color:var(--navy);line-height:1.5;margin-bottom:22px;}
+.q-options{display:flex;flex-direction:column;gap:9px;}
+.q-opt{display:flex;align-items:center;gap:11px;padding:12px 15px;border-radius:var(--r-s);border:1.5px solid var(--border);cursor:pointer;transition:all 0.2s;font-size:14px;color:var(--navy);background:var(--cream);}
+.q-opt:hover{border-color:var(--gold);background:var(--gold-dim);}
+.q-opt.sel{border-color:var(--gold);background:var(--gold-dim);color:var(--gold-dark);font-weight:600;}
+.q-opt.ok{border-color:#10B981;background:rgba(52,211,153,0.08);color:#065F46;}
+.q-opt.no{border-color:#EF4444;background:rgba(239,68,68,0.07);color:#991B1B;}
+.q-letter{width:26px;height:26px;border-radius:50%;background:rgba(13,27,42,0.07);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.qbox-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.qf-prev,.qf-next{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:9px 18px;border-radius:99px;transition:all 0.2s;}
+.qf-prev{color:var(--txt-2);border:1.5px solid var(--border);background:var(--white);}
+.qf-prev:hover{border-color:var(--gold);color:var(--gold-dark);}
+.qf-next{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--navy);}
+.qf-next:hover{box-shadow:0 4px 16px rgba(245,166,35,0.4);transform:translateY(-1px);}
+.qbox-result{padding:40px 24px;text-align:center;display:none;border-top:1px solid var(--border);}
+.qr-emoji{font-size:48px;margin-bottom:14px;}
+.qr-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.qr-score{font-family:'Space Mono',monospace;font-size:38px;font-weight:700;color:var(--gold);margin:12px 0;}
+.qr-msg{font-size:14px;color:var(--txt-2);margin-bottom:20px;}
+.qr-restart{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--navy);font-weight:700;font-size:13px;padding:11px 26px;border-radius:99px;cursor:pointer;border:none;margin-right:8px;}
+.qr-enroll{background:var(--navy);color:var(--white);font-weight:700;font-size:13px;padding:11px 26px;border-radius:99px;cursor:pointer;border:none;}
+
+/* ═══════════════════════════════
+   ENROLL SECTION
+═══════════════════════════════ */
+.enroll-section{padding:110px 0;background:var(--white);}
+.enroll-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start;}
+.enroll-info{}
+.enroll-desc{font-size:15px;color:var(--txt-2);line-height:1.8;margin-bottom:28px;}
+.enroll-perks{display:flex;flex-direction:column;gap:14px;margin-bottom:36px;}
+.ep-item{display:flex;align-items:center;gap:12px;}
+.ep-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.ep-icon.gold{background:var(--gold-dim);color:var(--gold);}
+.ep-icon.sky{background:rgba(74,144,217,0.1);color:var(--sky);}
+.ep-icon.green{background:rgba(52,211,153,0.1);color:#10B981;}
+.ep-icon.navy{background:rgba(13,27,42,0.07);color:var(--navy);}
+.ep-text{font-size:14px;font-weight:600;color:var(--navy);}
+.ep-sub{font-size:12px;color:var(--txt-3);}
+.enroll-contact-box{background:var(--navy);border-radius:16px;padding:22px;display:flex;align-items:center;gap:16px;}
+.ecb-icon{width:46px;height:46px;border-radius:12px;background:rgba(245,166,35,0.15);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--gold);flex-shrink:0;}
+.ecb-label{font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;}
+.ecb-phone{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--white);}
+
+/* FORM CARD */
+.form-card{background:var(--cream);border-radius:20px;border:1.5px solid var(--border);padding:36px;box-shadow:var(--sh-md);}
+.form-card-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--navy);margin-bottom:24px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--txt-2);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:6px;}
+.fg label .req{color:var(--gold);}
+.fi{width:100%;padding:13px 15px;border:1.5px solid var(--border);border-radius:var(--r-s);font-size:14px;color:var(--txt);background:var(--white);transition:all 0.25s;}
+.fi:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,166,35,0.1);}
+.fi::placeholder{color:var(--txt-3);}
+.phone-wrap{display:flex;border:1.5px solid var(--border);border-radius:var(--r-s);overflow:hidden;background:var(--white);transition:all 0.25s;}
+.phone-wrap:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,166,35,0.1);}
+.ph-pre{padding:0 13px;font-size:14px;font-weight:600;color:var(--txt-2);border-right:1px solid var(--border);display:flex;align-items:center;white-space:nowrap;background:var(--cream-2);}
+.ph-input{flex:1;padding:13px 14px;border:none!important;background:transparent!important;box-shadow:none!important;font-size:14px;color:var(--txt);}
+.level-row{display:flex;gap:8px;}
+.lv-btn{flex:1;padding:11px;border-radius:var(--r-s);border:1.5px solid var(--border);font-size:13px;font-weight:600;color:var(--txt-2);background:var(--white);cursor:pointer;transition:all 0.22s;text-align:center;}
+.lv-btn:hover{border-color:var(--gold);color:var(--gold-dark);}
+.lv-btn.sel{background:var(--gold);border-color:var(--gold);color:var(--navy);box-shadow:0 4px 12px rgba(245,166,35,0.3);}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.submit-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--navy);font-weight:700;font-size:15px;padding:15px;border-radius:99px;box-shadow:0 6px 22px rgba(245,166,35,0.42);transition:all 0.3s;margin-top:6px;border:none;cursor:pointer;}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(245,166,35,0.55);}
+
+/* ═══════════════════════════════
+   JOB SECTION
+═══════════════════════════════ */
+.job-section{padding:110px 0;background:var(--cream);}
+.job-grid{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start;margin-top:48px;}
+.job-sidebar{}
+.job-sidebar-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:14px;}
+.job-cards{display:flex;flex-direction:column;gap:10px;}
+.job-card{background:var(--white);border-radius:var(--r-s);border:1.5px solid var(--border);padding:16px;cursor:pointer;transition:all 0.25s;}
+.job-card:hover{border-color:var(--border-gold);box-shadow:var(--sh-sm);}
+.jc-title{font-weight:700;font-size:14px;color:var(--navy);margin-bottom:3px;}
+.jc-meta{font-size:12px;color:var(--txt-3);}
+.jc-badge{display:inline-block;margin-top:8px;font-size:10px;font-weight:700;padding:3px 10px;border-radius:99px;}
+.jc-badge.hot{background:rgba(245,166,35,0.12);color:var(--gold-dark);}
+.jc-badge.open{background:rgba(52,211,153,0.12);color:#059669;}
+
+/* ANKETA FORM */
+.anketa-card{background:var(--white);border-radius:20px;border:1.5px solid var(--border);padding:32px;}
+.anketa-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.anketa-title i{color:var(--gold);}
+.anketa-subtitle{font-size:13px;color:var(--txt-3);margin-bottom:24px;}
+.survey-block{margin-top:22px;padding-top:22px;border-top:1px solid var(--border);}
+.sb-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:7px;}
+.sb-title i{color:var(--gold);font-size:12px;}
+.sq-group{margin-bottom:18px;}
+.sq-q{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:9px;}
+.sq-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.sq-opt{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;border:1.5px solid var(--border);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s;color:var(--txt-2);background:var(--cream);}
+.sq-opt:has(input:checked){background:var(--gold-dim);border-color:var(--border-gold);color:var(--gold-dark);font-weight:600;}
+.sq-opt input{width:13px;height:13px;accent-color:var(--gold);cursor:pointer;}
+.anketa-submit{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:var(--white);font-weight:700;font-size:15px;padding:15px;border-radius:99px;border:2px solid rgba(245,166,35,0.25);margin-top:24px;cursor:pointer;transition:all 0.3s;}
+.anketa-submit:hover{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--navy);border-color:var(--gold);}
+
+/* ═══════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════ */
+.testi-section{padding:110px 0;background:var(--navy);position:relative;overflow:hidden;}
+.testi-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(245,166,35,0.07) 0%,transparent 55%);}
+.testi-section .container{position:relative;z-index:2;}
+.testi-header{text-align:center;margin-bottom:52px;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.testi-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:28px;transition:all 0.3s;}
+.testi-card:hover{background:rgba(245,166,35,0.06);border-color:rgba(245,166,35,0.2);transform:translateY(-4px);}
+.testi-stars{display:flex;gap:3px;margin-bottom:14px;}
+.testi-stars i{font-size:13px;color:var(--gold);}
+.testi-text{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:20px;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.ta-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--white);flex-shrink:0;}
+.ta-name{font-weight:700;font-size:14px;color:var(--white);}
+.ta-meta{font-size:11px;color:rgba(255,255,255,0.35);}
+
+/* ═══════════════════════════════
+   CTA SECTION
+═══════════════════════════════ */
+.cta-section{padding:90px 0;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dark) 100%);position:relative;overflow:hidden;}
+.cta-section::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230D1B2A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.cta-inner{position:relative;z-index:2;text-align:center;}
+.cta-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,50px);font-weight:900;color:var(--navy);line-height:1.15;margin-bottom:16px;}
+.cta-desc{font-size:16px;color:rgba(13,27,42,0.65);line-height:1.7;max-width:520px;margin:0 auto 36px;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.cta-btn-main{background:var(--navy);color:var(--white);font-weight:700;font-size:15px;padding:15px 34px;border-radius:99px;display:inline-flex;align-items:center;gap:9px;transition:all 0.3s;box-shadow:0 8px 24px rgba(13,27,42,0.3);}
+.cta-btn-main:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(13,27,42,0.45);}
+.cta-btn-ghost{background:rgba(13,27,42,0.08);color:var(--navy);font-weight:700;font-size:15px;padding:15px 34px;border-radius:99px;display:inline-flex;align-items:center;gap:9px;border:2px solid rgba(13,27,42,0.15);transition:all 0.3s;}
+.cta-btn-ghost:hover{background:rgba(13,27,42,0.15);}
+
+/* ═══════════════════════════════
+   FOOTER
+═══════════════════════════════ */
+.footer{background:var(--navy);}
+.footer-main{padding:64px 0 40px;border-top:1px solid rgba(255,255,255,0.05);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:48px;}
+.footer-brand{}
+.footer-logo{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.fl-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:18px;color:var(--navy);}
+.fl-name{font-family:'Playfair Display',serif;font-weight:900;font-size:15px;color:var(--gold);letter-spacing:2px;display:block;line-height:1;}
+.fl-sub{font-size:9px;color:rgba(255,255,255,0.3);letter-spacing:1.5px;text-transform:uppercase;}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.8;margin-bottom:20px;max-width:280px;}
+.footer-socials{display:flex;gap:8px;}
+.fsoc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);font-size:14px;transition:all 0.25s;}
+.fsoc:hover{background:rgba(245,166,35,0.15);color:var(--gold);border-color:rgba(245,166,35,0.3);}
+.footer-col-title{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:18px;}
+.footer-link{display:block;font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:10px;transition:color 0.2s;}
+.footer-link:hover{color:var(--gold);}
+.footer-contact-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+.footer-contact-item i{color:var(--gold);font-size:13px;margin-top:1px;flex-shrink:0;}
+.footer-contact-item span{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.5;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.05);padding:20px 0;}
+.footer-bottom-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.2);}
+.footer-admin-link{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,0.15);padding:5px 12px;border-radius:99px;border:1px solid rgba(255,255,255,0.07);transition:all 0.25s;cursor:pointer;}
+.footer-admin-link:hover{color:var(--gold);border-color:rgba(245,166,35,0.25);}
+
+/* ═══════════════════════════════
+   TOAST
+═══════════════════════════════ */
+.toast-wrap{position:fixed;bottom:28px;right:28px;z-index:9999;display:flex;flex-direction:column;gap:8px;}
+.toast{display:flex;align-items:center;gap:12px;background:var(--navy);color:var(--white);padding:14px 18px;border-radius:var(--r-s);box-shadow:var(--sh-xl);font-size:13px;font-weight:500;min-width:260px;border-left:3px solid var(--gold);animation:toastIn 0.3s var(--ease),toastOut 0.3s var(--ease) 2.7s forwards;}
+.toast.ok{border-left-color:#10B981;}
+.toast.err{border-left-color:#EF4444;}
+@keyframes toastIn{from{transform:translateX(110%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+@keyframes toastOut{to{transform:translateX(110%);opacity:0;}}
+
+/* ═══════════════════════════════
+   RESPONSIVE
+═══════════════════════════════ */
+@media(max-width:1100px){
+  .hero-container{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .courses-grid{grid-template-columns:repeat(2,1fr);}
+  .teachers-grid{grid-template-columns:1fr 1fr;}
+  .ach-grid{grid-template-columns:1fr 1fr;}
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .about-image-wrap{display:none;}
+  .news-grid{grid-template-columns:1fr;}
+  .enroll-grid{grid-template-columns:1fr;}
+  .quiz-inner{grid-template-columns:1fr;}
+  .quiz-info{display:none;}
+  .job-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .numbers-grid{grid-template-columns:repeat(2,1fr);}
+  .ach-counters{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  .topbar{display:none;}
+  .nav-links,.nav-phone{display:none;}
+  .nav-burger{display:flex;}
+  .hero-h1{font-size:38px;}
+  .hero-stats{flex-wrap:wrap;gap:16px;}
+  .hero-stat-div{display:none;}
+  .courses-grid,.teachers-grid,.ach-grid,.testi-grid{grid-template-columns:1fr;}
+  .trust-bar-inner{justify-content:center;}
+  .trust-divider{display:none;}
+  .numbers-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .cta-btns{flex-direction:column;align-items:center;}
+  .fg-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════
+     TOPBAR
+════════════════════════════ -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <div class="topbar-item"><i class="fas fa-phone"></i><span>+998 90 000 00 00</span></div>
+        <div class="topbar-item"><i class="fas fa-envelope"></i><span>info@rennesans.uz</span></div>
+        <div class="topbar-item"><i class="fas fa-clock"></i><span>Du–Shan: 08:00–20:00</span></div>
+      </div>
+      <div class="topbar-right">
+        <a href="#" class="topbar-social"><i class="fab fa-telegram"></i></a>
+        <a href="#" class="topbar-social"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="topbar-social"><i class="fab fa-youtube"></i></a>
+        <div class="topbar-admin-btn" onclick="gotoAdmin()"><i class="fas fa-lock"></i> Admin</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     NAVBAR
+════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-mark">R</div>
+        <div>
+          <span class="nav-logo-name">RENNESANS</span>
+          <span class="nav-logo-sub">O'quv Markazi</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#about"    class="nav-link">Biz haqimizda</a>
+        <a href="#courses"  class="nav-link">Kurslar</a>
+        <a href="#teachers" class="nav-link">O'qituvchilar</a>
+        <a href="#ach"      class="nav-link">Yutuqlar</a>
+        <a href="#news"     class="nav-link">Yangiliklar</a>
+        <a href="#quiz"     class="nav-link">Test</a>
+        <a href="#job"      class="nav-link">Vakansiya</a>
+      </div>
+      <div class="nav-actions">
+        <a href="tel:+998900000000" class="nav-phone"><i class="fas fa-phone"></i> Qo'ng'iroq</a>
+        <button class="nav-cta" onclick="scrollID('enroll')">Yozilish <i class="fas fa-arrow-right" style="font-size:11px;"></i></button>
+      </div>
+      <button class="nav-burger" onclick="openMobile()"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mn-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="nav-logo-mark" style="width:36px;height:36px;font-size:16px;">R</div>
+      <div>
+        <div class="nav-logo-name" style="color:var(--gold);">RENNESANS</div>
+        <div class="nav-logo-sub" style="color:rgba(255,255,255,0.3);">O'quv Markazi</div>
+      </div>
+    </div>
+    <button class="mn-close" onclick="closeMobile()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mn-links">
+    <a href="#about"    class="mn-link" onclick="closeMobile()">Biz haqimizda<i class="fas fa-chevron-right" style="font-size:12px;"></i></a>
+    <a href="#courses"  class="mn-link" onclick="closeMobile()">Kurslar<i class="fas fa-chevron-right" style="font-size:12px;"></i></a>
+    <a href="#teachers" class="mn-link" onclick="closeMobile()">O'qituvchilar<i class="fas fa-chevron-right" style="font-size:12px;"></i></a>
+    <a href="#ach"      class="mn-link" onclick="closeMobile()">Yutuqlar<i class="fas fa-chevron-right" style="font-size:12px;"></i></a>
+    <a href="#news"     class="mn-link" onclick="closeMobile()">Yangiliklar<i class="fas fa-chevron-right" style="font-size:12px;"></i></a>
+    <a href="#quiz"     class="mn-link" onclick="closeMobile()">Bilim Testi<i class="fas fa-chevron-right" style="font-size:12px;"></i></a>
+    <a href="#job"      class="mn-link" onclick="closeMobile()">Vakansiya<i class="fas fa-chevron-right" style="font-size:12px;"></i></a>
+  </div>
+  <div class="mn-footer">
+    <button class="btn btn-gold btn-lg" style="justify-content:center;" onclick="closeMobile();scrollID('enroll')"><i class="fas fa-rocket"></i> Kursga yozilish</button>
+    <a href="tel:+998900000000" style="display:flex;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,0.5);font-size:14px;"><i class="fas fa-phone" style="color:var(--gold);"></i> +998 90 000 00 00</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     HERO
+════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-orb-1"></div>
+    <div class="hero-orb-2"></div>
+    <div class="hero-orb-3"></div>
+    <div class="hero-noise"></div>
+  </div>
+
+  <div class="hero-inner" style="width:100%;">
+    <div class="container">
+      <div class="hero-container">
+        <!-- Left -->
+        <div class="hero-left">
+          <div class="hero-tag">
+            <div class="hero-tag-dot"></div>
+            O'zbekistonning yetakchi o'quv markazi · 2015-yildan beri
+          </div>
+          <h1 class="hero-h1">
+            Bilim —<br>
+            <span class="line-gold">kelajakka</span><br>
+            <span class="line-italic">eng qisqa yo'l</span>
+          </h1>
+          <p class="hero-desc">
+            RENNESANS — 10 yillik tajriba, 18 nafar ekspert o'qituvchi va 2000+ muvaffaqiyatli bitiruvchi bilan siz ham o'z maqsadingizga erishing.
+          </p>
+          <div class="hero-btns">
+            <button class="btn btn-gold btn-lg" onclick="scrollID('enroll')">
+              <i class="fas fa-rocket"></i> Kursga yozilish
+            </button>
+            <button class="btn btn-outline btn-lg" onclick="scrollID('about')">
+              <i class="fas fa-play-circle"></i> Batafsil
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-val" data-count="2000">0</div>
+              <div class="hero-stat-key">Bitiruvchi</div>
+            </div>
+            <div class="hero-stat-div"></div>
+            <div class="hero-stat">
+              <div class="hero-stat-val" data-count="18">0</div>
+              <div class="hero-stat-key">Mutaxassis</div>
+            </div>
+            <div class="hero-stat-div"></div>
+            <div class="hero-stat">
+              <div class="hero-stat-val" data-count="12">0</div>
+              <div class="hero-stat-key">Fan yo'nalishi</div>
+            </div>
+            <div class="hero-stat-div"></div>
+            <div class="hero-stat">
+              <div class="hero-stat-val" data-count="10">0</div>
+              <div class="hero-stat-key">Yil tajriba</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right — Visual card -->
+        <div class="hero-right">
+          <!-- Float cards -->
+          <div class="float-card float-card-1">
+            <div class="fc-icon gold"><i class="fas fa-trophy"></i></div>
+            <div><div class="fc-val">48</div><div class="fc-key">Olimpiada g'olibi</div></div>
+          </div>
+          <div class="float-card float-card-2">
+            <div class="fc-icon green"><i class="fas fa-star"></i></div>
+            <div><div class="fc-val">4.9★</div><div class="fc-key">O'rtacha reyting</div></div>
+          </div>
+
+          <div class="hero-visual-card">
+            <div class="hvc-header">
+              <div class="hvc-title">Bugungi kurslar</div>
+              <div class="hvc-live"><div class="hvc-dot"></div> JONLI</div>
+            </div>
+            <div class="hvc-courses">
+              <div class="hvc-course">
+                <div class="hvc-course-emoji">🧮</div>
+                <div class="hvc-course-info">
+                  <div class="hvc-course-name">Matematika</div>
+                  <div class="hvc-course-meta">09:00 · Xona 101 · 18 o'quvchi</div>
+                </div>
+                <div class="hvc-course-price">450 000</div>
+              </div>
+              <div class="hvc-course">
+                <div class="hvc-course-emoji">🌐</div>
+                <div class="hvc-course-info">
+                  <div class="hvc-course-name">Ingliz tili</div>
+                  <div class="hvc-course-meta">11:00 · Xona 205 · 15 o'quvchi</div>
+                </div>
+                <div class="hvc-course-price">380 000</div>
+              </div>
+              <div class="hvc-course">
+                <div class="hvc-course-emoji">🔬</div>
+                <div class="hvc-course-info">
+                  <div class="hvc-course-name">Fizika</div>
+                  <div class="hvc-course-meta">14:00 · Xona 302 · 12 o'quvchi</div>
+                </div>
+                <div class="hvc-course-price">420 000</div>
+              </div>
+            </div>
+            <div class="hvc-progress">
+              <div class="hvc-progress-label">
+                <span class="hvc-progress-name">Jami o'quvchilar maqsadga erishdi</span>
+                <span class="hvc-progress-val">94%</span>
+              </div>
+              <div class="hvc-bar"><div class="hvc-fill" style="width:94%;"></div></div>
+            </div>
+            <div class="hvc-badge-row">
+              <div class="hvc-badge"><i class="fas fa-check"></i> Sertifikat beriladi</div>
+              <div class="hvc-badge"><i class="fas fa-shield-alt"></i> Natija kafolati</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-arrow"><i class="fas fa-chevron-down" style="font-size:12px;"></i></div>
+    Pastga
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     TRUST BAR
+════════════════════════════ -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-bar-inner">
+      <div class="trust-item"><i class="fas fa-award"></i><span>Respublika mukofoti laureati</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><i class="fas fa-certificate"></i><span>Litsenziyalangan ta'lim markazi</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><i class="fas fa-users"></i><span>Kichik guruhlar — max 12 kishi</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><i class="fas fa-handshake"></i><span>Natija kafolati</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><i class="fas fa-star"></i><span>4.9 / 5.0 o'rtacha baho</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     ABOUT
+════════════════════════════ -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Image -->
+      <div class="about-image-wrap reveal-left">
+        <div class="about-image-main">🎓
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 60% 40%,rgba(245,166,35,0.08),transparent 60%);"></div>
+        </div>
+        <div class="about-accent-card">
+          <div class="aac-num">94%</div>
+          <div class="aac-label">Maqsadga erishadi</div>
+        </div>
+        <div class="about-badge-card">
+          <div class="abc-icon">🏆</div>
+          <div class="abc-text">Eng yaxshi<br>markaz 2024</div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="about-content reveal-right">
+        <div class="section-eyebrow"><i class="fas fa-info-circle"></i> Biz haqimizda</div>
+        <h2 class="section-title">RENNESANS — <em>sifatli</em><br>ta'lim maskani</h2>
+        <p class="about-lead">2015-yildan beri faoliyat yuritib kelayotgan RENNESANS o'quv markazi O'zbekiston bo'ylab minglab o'quvchilarga sifatli ta'lim berish missiyasi bilan ishlamoqda.</p>
+        <p class="about-text">Markazimizda zamonaviy pedagogik metodlar, individual yondashuv va raqamli texnologiyalar yordamida har bir o'quvchi o'z salohiyatini to'liq ochib beradi. Bizning o'qituvchilarimiz — soha ekspertlari va fidokor ta'lim beruvchilar.</p>
+        <div class="about-features">
+          <div class="about-feat"><div class="af-icon"><i class="fas fa-user-check"></i></div><div class="af-text">Individual o'qish rejasi</div></div>
+          <div class="about-feat"><div class="af-icon"><i class="fas fa-laptop"></i></div><div class="af-text">Online va offline darslar</div></div>
+          <div class="about-feat"><div class="af-icon"><i class="fas fa-medal"></i></div><div class="af-text">Test va olimpiadalarga tayyorlov</div></div>
+          <div class="about-feat"><div class="af-icon"><i class="fas fa-comments"></i></div><div class="af-text">Ota-onalar bilan aloqa</div></div>
+          <div class="about-feat"><div class="af-icon"><i class="fas fa-certificate"></i></div><div class="af-text">Sertifikat va diplomlar</div></div>
+          <div class="about-feat"><div class="af-icon"><i class="fas fa-clock"></i></div><div class="af-text">Qulay dars jadvali</div></div>
+        </div>
+        <button class="btn btn-navy" onclick="scrollID('enroll')"><i class="fas fa-rocket"></i> Hoziroq boshlash</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     NUMBERS
+════════════════════════════ -->
+<section class="numbers-section">
+  <div class="container">
+    <div class="numbers-grid">
+      <div class="number-item reveal d1">
+        <div class="num-val"><span data-count="2000">0</span><span class="num-suffix">+</span></div>
+        <div class="num-label">Bitiruvchi</div>
+        <div class="num-sublabel">2015-yildan buyon</div>
+      </div>
+      <div class="number-item reveal d2">
+        <div class="num-val"><span data-count="94">0</span><span class="num-suffix">%</span></div>
+        <div class="num-label">Maqsadga erishdi</div>
+        <div class="num-sublabel">Kafolatlangan natija</div>
+      </div>
+      <div class="number-item reveal d3">
+        <div class="num-val"><span data-count="48">0</span><span class="num-suffix">+</span></div>
+        <div class="num-label">Olimpiada g'olibi</div>
+        <div class="num-sublabel">Respublika va xalqaro</div>
+      </div>
+      <div class="number-item reveal d4">
+        <div class="num-val"><span data-count="10">0</span><span class="num-suffix"></span></div>
+        <div class="num-label">Yil tajriba</div>
+        <div class="num-sublabel">Sifat va ishonch</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     COURSES
+════════════════════════════ -->
+<section class="courses-section" id="courses">
+  <div class="container">
+    <div class="courses-header">
+      <div class="courses-header-left">
+        <div class="section-eyebrow"><i class="fas fa-book-open"></i> Kurslar</div>
+        <h2 class="section-title">Bizning <em>kurslar</em></h2>
+      </div>
+      <div class="courses-filter-tabs">
+        <button class="cft active" onclick="filterCourse('all',this)">Barchasi</button>
+        <button class="cft" onclick="filterCourse('exact',this)">Aniq fanlar</button>
+        <button class="cft" onclick="filterCourse('lang',this)">Tillar</button>
+        <button class="cft" onclick="filterCourse('it',this)">IT</button>
+        <button class="cft" onclick="filterCourse('natural',this)">Tabiiy</button>
+      </div>
+    </div>
+    <div class="courses-grid" id="coursesGrid"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     TEACHERS
+════════════════════════════ -->
+<section class="teachers-section" id="teachers">
+  <div class="container">
+    <div class="teachers-header reveal">
+      <div class="section-eyebrow"><i class="fas fa-chalkboard-teacher"></i> Jamoamiz</div>
+      <h2 class="section-title">Tajribali <em>o'qituvchilar</em></h2>
+      <p class="section-lead center">Har bir o'qituvchimiz — o'z sohasining mutaxassisi va fidokor pedagog.</p>
+    </div>
+    <div class="teachers-grid" id="teachersGrid"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     ACHIEVEMENTS
+════════════════════════════ -->
+<section class="ach-section" id="ach">
+  <div class="container">
+    <div class="ach-header">
+      <div>
+        <div class="section-eyebrow light"><i class="fas fa-trophy"></i> Yutuqlar</div>
+        <h2 class="section-title light">O'quvchilarimizning <em>g'alabalari</em></h2>
+      </div>
+      <button class="btn btn-outline" onclick="scrollID('enroll')">Siz ham qo'shiling <i class="fas fa-arrow-right" style="font-size:11px;"></i></button>
+    </div>
+    <div class="ach-grid" id="achGrid"></div>
+    <div class="ach-counters">
+      <div class="ach-counter"><div class="acn-val" data-count="48">0</div><div class="acn-label">Olimpiada g'olibi</div></div>
+      <div class="ach-counter"><div class="acn-val" data-count="124">0</div><div class="acn-label">Sertifikat oluvchi</div></div>
+      <div class="ach-counter"><div class="acn-val" data-count="32">0</div><div class="acn-label">Xorijga ketgan</div></div>
+      <div class="ach-counter"><div class="acn-val" data-count="89">0</div><div class="acn-label">Talaba bo'lgan</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     NEWS
+════════════════════════════ -->
+<section class="news-section" id="news">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow"><i class="fas fa-newspaper"></i> Yangiliklar</div>
+      <h2 class="section-title">So'nggi <em>yangiliklar</em></h2>
+    </div>
+    <div class="news-grid" id="newsGrid"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     QUIZ
+════════════════════════════ -->
+<section class="quiz-section" id="quiz">
+  <div class="container">
+    <div class="quiz-inner">
+      <div class="quiz-info reveal-left">
+        <div class="section-eyebrow"><i class="fas fa-brain"></i> Bilim testi</div>
+        <h2 class="section-title">Mini <em>Test</em></h2>
+        <p class="quiz-desc">O'z bilim darajangizni tekshiring va qaysi kursga mos ekanligingizni aniqlang. Bepul va 5 ta savol.</p>
+        <div class="quiz-benefits">
+          <div class="qb-item"><i class="fas fa-check"></i> Bilim darajangizni bilib oling</div>
+          <div class="qb-item"><i class="fas fa-check"></i> Mos kurs tavsiya etiladi</div>
+          <div class="qb-item"><i class="fas fa-check"></i> Bepul va 2 daqiqada</div>
+          <div class="qb-item"><i class="fas fa-check"></i> 3 ta fan bo'yicha test</div>
+        </div>
+      </div>
+      <div class="quiz-box reveal-right">
+        <div class="qbox-header">
+          <div class="qbox-tabs" id="qboxTabs"></div>
+          <div class="qbox-prog-wrap">
+            <div class="qbox-prog-bar"><div class="qbox-prog-fill" id="qboxFill"></div></div>
+            <span class="qbox-prog-txt" id="qboxProgTxt">1 / 5</span>
+          </div>
+        </div>
+        <div class="qbox-body" id="qboxBody"></div>
+        <div class="qbox-footer" id="qboxFooter">
+          <button class="qf-prev" onclick="qNav(-1)"><i class="fas fa-arrow-left"></i> Orqaga</button>
+          <button class="qf-next" id="qNextBtn" onclick="qNav(1)">Keyingi <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="qbox-result" id="qboxResult"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     ENROLL
+════════════════════════════ -->
+<section class="enroll-section" id="enroll">
+  <div class="container">
+    <div class="enroll-grid">
+      <!-- Info -->
+      <div class="reveal-left">
+        <div class="section-eyebrow"><i class="fas fa-edit"></i> Ro'yxatdan o'tish</div>
+        <h2 class="section-title">Kursga <em>yoziling</em></h2>
+        <p class="enroll-desc">Hoziroq ro'yxatdan o'ting va bepul kirish darsiga tashrif buyuring. O'rinlar cheklangan — bugun harakatlaning!</p>
+        <div class="enroll-perks">
+          <div class="ep-item">
+            <div class="ep-icon gold"><i class="fas fa-gift"></i></div>
+            <div><div class="ep-text">Birinchi dars bepul</div><div class="ep-sub">Hech qanday majburiyatsiz sinab ko'ring</div></div>
+          </div>
+          <div class="ep-item">
+            <div class="ep-icon sky"><i class="fas fa-user-check"></i></div>
+            <div><div class="ep-text">Tajribali o'qituvchi</div><div class="ep-sub">Mutaxassis pedagoglar jamoasi</div></div>
+          </div>
+          <div class="ep-item">
+            <div class="ep-icon green"><i class="fas fa-certificate"></i></div>
+            <div><div class="ep-text">Sertifikat beriladi</div><div class="ep-sub">Kurs tugatgandan so'ng</div></div>
+          </div>
+          <div class="ep-item">
+            <div class="ep-icon navy"><i class="fas fa-headset"></i></div>
+            <div><div class="ep-text">24/7 qo'llab-quvvatlash</div><div class="ep-sub">Savollar uchun doim tayyor</div></div>
+          </div>
+        </div>
+        <div class="enroll-contact-box">
+          <div class="ecb-icon"><i class="fas fa-phone-alt"></i></div>
+          <div>
+            <div class="ecb-label">Bog'lanish uchun</div>
+            <div class="ecb-phone">+998 90 000 00 00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal-right">
+        <div class="form-card">
+          <div class="form-card-title">Ma'lumotlarni kiriting</div>
+          <div class="fg">
+            <label>Ism Familiya <span class="req">*</span></label>
+            <input class="fi" id="eN" type="text" placeholder="To'liq ismingiz">
+          </div>
+          <div class="fg">
+            <label>Telefon <span class="req">*</span></label>
+            <div class="phone-wrap">
+              <span class="ph-pre">+998</span>
+              <input class="ph-input" id="eP" type="tel" placeholder="90 000 00 00" maxlength="12">
+            </div>
+          </div>
+          <div class="fg-row">
+            <div class="fg">
+              <label>Kurs <span class="req">*</span></label>
+              <select class="fi" id="eC">
+                <option value="">— Tanlang —</option>
+                <option>Matematika</option><option>Ingliz tili</option>
+                <option>Fizika</option><option>Kimyo</option>
+                <option>Biologiya</option><option>Informatika</option>
+                <option>Adabiyot</option><option>Tarix</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Yosh <span class="req">*</span></label>
+              <input class="fi" id="eA" type="number" placeholder="Yosh" min="7" max="60">
+            </div>
+          </div>
+          <div class="fg">
+            <label>Daraja <span class="req">*</span></label>
+            <div class="level-row">
+              <button class="lv-btn" onclick="selLevel(this,'Boshlang\'ich')">Boshlang'ich</button>
+              <button class="lv-btn" onclick="selLevel(this,'O\'rta')">O'rta</button>
+              <button class="lv-btn" onclick="selLevel(this,'Yuqori')">Yuqori</button>
+            </div>
+            <input type="hidden" id="eL">
+          </div>
+          <button class="submit-btn" onclick="submitEnroll()">
+            <i class="fas fa-paper-plane"></i> Yozilish
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     JOB / VAKANSIYA
+════════════════════════════ -->
+<section class="job-section" id="job">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:0;">
+      <div class="section-eyebrow" style="display:inline-flex;"><i class="fas fa-briefcase"></i> Vakansiyalar</div>
+      <h2 class="section-title">Jamoamizga <em>qo'shiling</em></h2>
+      <p class="section-lead center">Bilimingiz va tajribangiz bilan RENNESANS jamoasiga hissa qo'shing.</p>
+    </div>
+    <div class="job-grid">
+      <!-- Job list -->
+      <div>
+        <div class="job-sidebar-title">Bo'sh o'rinlar</div>
+        <div class="job-cards" id="jobCards"></div>
+      </div>
+      <!-- Anketa form -->
+      <div class="anketa-card reveal-right">
+        <div class="anketa-title"><i class="fas fa-file-alt"></i> Ariza va Anketa</div>
+        <div class="anketa-subtitle">Barcha maydonlarni to'liq to'ldiring. Biz 1-2 ish kuni ichida bog'lanamiz.</div>
+
+        <div class="fg"><label>F.I.SH <span class="req">*</span></label><input class="fi" id="jF" type="text" placeholder="To'liq ism-familiya-sharif"></div>
+        <div class="fg">
+          <label>Telefon <span class="req">*</span></label>
+          <div class="phone-wrap">
+            <span class="ph-pre">+998</span>
+            <input class="ph-input" id="jP" type="tel" placeholder="90 000 00 00">
+          </div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Qayerda o'qigansiz <span class="req">*</span></label><input class="fi" id="jE" type="text" placeholder="Muassasa nomi"></div>
+          <div class="fg"><label>Mutaxassislik <span class="req">*</span></label><input class="fi" id="jM" type="text" placeholder="Soha"></div>
+        </div>
+        <div class="fg">
+          <label>O'qitmoqchi bo'lgan fan <span class="req">*</span></label>
+          <select class="fi" id="jS">
+            <option value="">— Tanlang —</option>
+            <option>Matematika</option><option>Ingliz tili</option><option>Fizika</option>
+            <option>Kimyo</option><option>Biologiya</option><option>Informatika</option>
+            <option>Adabiyot</option><option>Tarix</option>
+          </select>
+        </div>
+        <div class="fg"><label>O'zingiz haqingizda <span class="req">*</span></label>
+          <textarea class="fi" id="jA" rows="4" placeholder="Tajribangiz, qobiliyatlaringiz, nima uchun RENNESANS..."></textarea>
+        </div>
+
+        <div class="survey-block">
+          <div class="sb-title"><i class="fas fa-clipboard-list"></i> So'rovnoma</div>
+
+          <div class="sq-group">
+            <div class="sq-q">Qaysi formatda ishlashni afzal ko'rasiz?</div>
+            <div class="sq-opts">
+              <label class="sq-opt"><input type="radio" name="sq1" value="offline"> Offline</label>
+              <label class="sq-opt"><input type="radio" name="sq1" value="online"> Online</label>
+              <label class="sq-opt"><input type="radio" name="sq1" value="hybrid"> Aralash</label>
+            </div>
+          </div>
+          <div class="sq-group">
+            <div class="sq-q">O'qitish tajribangiz qancha?</div>
+            <div class="sq-opts">
+              <label class="sq-opt"><input type="radio" name="sq2" value="0-1"> 0–1 yil</label>
+              <label class="sq-opt"><input type="radio" name="sq2" value="1-3"> 1–3 yil</label>
+              <label class="sq-opt"><input type="radio" name="sq2" value="3-5"> 3–5 yil</label>
+              <label class="sq-opt"><input type="radio" name="sq2" value="5+"> 5+ yil</label>
+            </div>
+          </div>
+          <div class="sq-group">
+            <div class="sq-q">Bizni qayerdan bildingiz?</div>
+            <div class="sq-opts">
+              <label class="sq-opt"><input type="radio" name="sq3" value="instagram"> Instagram</label>
+              <label class="sq-opt"><input type="radio" name="sq3" value="telegram"> Telegram</label>
+              <label class="sq-opt"><input type="radio" name="sq3" value="friend"> Do'stdan</label>
+              <label class="sq-opt"><input type="radio" name="sq3" value="other"> Boshqa</label>
+            </div>
+          </div>
+          <div class="sq-group">
+            <div class="sq-q">Haftalik necha soat ishlashga tayyor?</div>
+            <div class="sq-opts">
+              <label class="sq-opt"><input type="radio" name="sq4" value="10-20"> 10–20 soat</label>
+              <label class="sq-opt"><input type="radio" name="sq4" value="20-30"> 20–30 soat</label>
+              <label class="sq-opt"><input type="radio" name="sq4" value="30+"> 30+ soat</label>
+            </div>
+          </div>
+        </div>
+        <button class="anketa-submit" onclick="submitJob()"><i class="fas fa-paper-plane"></i> Ariza yuborish</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     TESTIMONIALS
+════════════════════════════ -->
+<section class="testi-section">
+  <div class="container">
+    <div class="testi-header reveal">
+      <div class="section-eyebrow light"><i class="fas fa-comment-dots"></i> Fikrlar</div>
+      <h2 class="section-title light">O'quvchilarimiz <em>nima deydi</em></h2>
+    </div>
+    <div class="testi-grid" id="testiGrid"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     CTA
+════════════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <h2 class="cta-title">Bugun boshlang —<br>ertaga natija ko'ring!</h2>
+      <p class="cta-desc">Birinchi dars bepul! Hoziroq ro'yxatdan o'ting va o'z kelajagingizga sarmoya kiritishni boshlang.</p>
+      <div class="cta-btns">
+        <button class="cta-btn-main" onclick="scrollID('enroll')"><i class="fas fa-rocket"></i> Kursga yozilish — Bepul</button>
+        <a href="tel:+998900000000" class="cta-btn-ghost"><i class="fas fa-phone"></i> Qo'ng'iroq qilish</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     FOOTER
+════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="fl-mark">R</div>
+            <div>
+              <span class="fl-name">RENNESANS</span>
+              <span class="fl-sub">O'quv Markazi</span>
+            </div>
+          </div>
+          <p class="footer-desc">Bilim — kelajak kaliti. Biz bilan siz muvaffaqiyat sari ishonch bilan qadamlar tashlaysiz. 2015-yildan beri.</p>
+          <div class="footer-socials">
+            <a href="#" class="fsoc"><i class="fab fa-telegram"></i></a>
+            <a href="#" class="fsoc"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="fsoc"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="fsoc"><i class="fab fa-facebook"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Havolalar</div>
+          <a href="#about"    class="footer-link">Biz haqimizda</a>
+          <a href="#courses"  class="footer-link">Kurslar</a>
+          <a href="#teachers" class="footer-link">O'qituvchilar</a>
+          <a href="#ach"      class="footer-link">Yutuqlar</a>
+          <a href="#news"     class="footer-link">Yangiliklar</a>
+          <a href="#job"      class="footer-link">Vakansiya</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Kurslar</div>
+          <a href="#courses" class="footer-link">Matematika</a>
+          <a href="#courses" class="footer-link">Ingliz tili</a>
+          <a href="#courses" class="footer-link">Fizika</a>
+          <a href="#courses" class="footer-link">Kimyo</a>
+          <a href="#courses" class="footer-link">Informatika</a>
+          <a href="#courses" class="footer-link">Biologiya</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Aloqa</div>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Toshkent sh., Chilonzor t., 14-uy</span></div>
+          <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+998 90 000 00 00</span></div>
+          <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@rennesans.uz</span></div>
+          <div class="footer-contact-item"><i class="fas fa-clock"></i><span>Du–Shan: 08:00 – 20:00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="footer-bottom-inner">
+        <span class="footer-copy">© 2025 RENNESANS O'quv Markazi. Barcha huquqlar himoyalangan.</span>
+        <div class="footer-admin-link" onclick="gotoAdmin()"><i class="fas fa-lock"></i> Admin Panel</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ════════════════════════════
+     JAVASCRIPT
+════════════════════════════ -->
+<script>
+/* ── DATA ─────────────────────────── */
+const COURSES = [
+  {emoji:'🧮',name:'Matematika',cat:'exact',students:68,duration:'6 oy',sessions:'3×/hafta',price:'450 000',teacher:'Karimov A.',color:'rgba(245,166,35,0.1)',tag:'Mashhur',tagColor:'#C47F0F'},
+  {emoji:'🌐',name:'Ingliz tili',cat:'lang',students:55,duration:'8 oy',sessions:'4×/hafta',price:'380 000',teacher:'Nazarova S.',color:'rgba(74,144,217,0.1)',tag:'Yangi guruh',tagColor:'#2563EB'},
+  {emoji:'🔬',name:'Fizika',cat:'natural',students:38,duration:'6 oy',sessions:'3×/hafta',price:'420 000',teacher:'Toshmatov B.',color:'rgba(244,114,182,0.1)',tag:'Premium',tagColor:'#DB2777'},
+  {emoji:'⚗️',name:'Kimyo',cat:'natural',students:42,duration:'6 oy',sessions:'3×/hafta',price:'400 000',teacher:'Hasanova M.',color:'rgba(52,211,153,0.1)',tag:'Mashhur',tagColor:'#059669'},
+  {emoji:'💻',name:'Informatika',cat:'it',students:45,duration:'4 oy',sessions:'3×/hafta',price:'500 000',teacher:'Rahimov J.',color:'rgba(167,139,250,0.1)',tag:'Yangi',tagColor:'#7C3AED'},
+  {emoji:'🧬',name:'Biologiya',cat:'natural',students:30,duration:'6 oy',sessions:'3×/hafta',price:'360 000',teacher:'Abdullayeva Z.',color:'rgba(251,146,60,0.1)',tag:'',tagColor:''},
+  {emoji:'📖',name:'Adabiyot',cat:'exact',students:22,duration:'5 oy',sessions:'2×/hafta',price:'300 000',teacher:'Qodirov N.',color:'rgba(99,102,241,0.1)',tag:'',tagColor:''},
+  {emoji:'🌍',name:'Tarix',cat:'exact',students:28,duration:'5 oy',sessions:'2×/hafta',price:'320 000',teacher:'Ergashev H.',color:'rgba(236,72,153,0.1)',tag:'',tagColor:''},
+];
+
+const TEACHERS = [
+  {i:'AK',name:'Alisher Karimov',subj:'Matematika',exp:'12 yil',rating:'4.9',students:68,color:'linear-gradient(135deg,#F5A623,#C47F0F)',bio:'Matematika fanlari nomzodi. 3 marta respublika olimpiadasi g\'oliblari murabbiyi.'},
+  {i:'SN',name:'Sabohat Nazarova',subj:'Ingliz tili',exp:'8 yil',rating:'4.8',students:55,color:'linear-gradient(135deg,#4A90D9,#2563EB)',bio:'IELTS 8.5, Cambridge sertifikati. 50+ o\'quvchisi IELTS 7.0+ olgan.'},
+  {i:'BT',name:'Bahodir Toshmatov',subj:'Fizika',exp:'15 yil',rating:'4.7',students:38,color:'linear-gradient(135deg,#34D399,#059669)',bio:'Fizika fanlari doktori. Xalqaro olimpiada g\'oliblarini tayyorlagan.'},
+  {i:'MH',name:'Munira Hasanova',subj:'Kimyo',exp:'10 yil',rating:'4.9',students:42,color:'linear-gradient(135deg,#F472B6,#DB2777)',bio:'Kimyo muhandisi. Viloyat olimpiadalarida 12 g\'olib tayyorlagan.'},
+  {i:'JR',name:'Jasur Rahimov',subj:'Informatika',exp:'6 yil',rating:'4.8',students:45,color:'linear-gradient(135deg,#A78BFA,#7C3AED)',bio:'Full-stack dasturchi va muallif. 200+ o\'quvchiga IT yo\'l ko\'rsatgan.'},
+  {i:'ZA',name:'Ziyoda Abdullayeva',subj:'Biologiya',exp:'9 yil',rating:'4.6',students:30,color:'linear-gradient(135deg,#FB923C,#EA580C)',bio:'Tibbiyot universiteti bitiruvchisi. Olimpiadalarda muvaffaqiyatli murabbiyi.'},
+];
+
+const ACHIEVEMENTS = [
+  {medal:'🥇',name:'Aziz Jabborov',subj:'Matematika',result:'Respublika 1-o\'rni',year:'2024'},
+  {medal:'🥇',name:'Malika Umarova',subj:'Ingliz tili',result:'IELTS 8.0 ball',year:'2024'},
+  {medal:'🥈',name:'Jasur Normatov',subj:'Fizika',result:'Xalqaro olimpiada',year:'2024'},
+  {medal:'🥇',name:'Zulfiya Karimova',subj:'Kimyo',result:'Viloyat 1-o\'rni',year:'2023'},
+  {medal:'🎓',name:'Bobur Toshmatov',subj:'Informatika',result:'ICPC finalist',year:'2023'},
+  {medal:'🥈',name:'Nilufar Yusupova',subj:'Biologiya',result:'Respublika 2-o\'rni',year:'2023'},
+];
+
+const NEWS_DATA = [
+  {emoji:'🏆',tag:'Yutuq',date:'8 Aprel 2025',title:'O\'quvchilarimiz olimpiadada 1-o\'rin egalladi!',desc:'Matematika olimpiadasida markazimiz o\'quvchilari respublika bo\'yicha birinchi o\'rinni qo\'lga kiritdi. Aziz Jabborov va Malika Umarova jamoamizni muvaffaqiyatga olib keldi.'},
+  {emoji:'📚',tag:'Yangilik',date:'2 Aprel 2025',title:'Yangi Informatika kursi ochildi',desc:'AI va dasturlash asoslari bo\'yicha yangi kurs 15-apreldan boshlanadi. O\'rinlar cheklangan!'},
+  {emoji:'🎓',tag:'Tadbir',date:'25 Mart 2025',title:'Bitiruvchilar kuni muvaffaqiyatli o\'tdi',desc:'94% oliy ta\'lim muassasasiga kirdi.'},
+  {emoji:'🌟',tag:'Mukofot',date:'15 Mart 2025',title:'RENNESANS — eng yaxshi markaz 2025',desc:'Respublika baholashida birinchi o\'rin.'},
+  {emoji:'🤝',tag:'Hamkorlik',date:'10 Mart 2025',title:'Xalqaro hamkorlik o\'rnatildi',desc:'Koreya ta\'lim tashkiloti bilan hamkorlik.'},
+];
+
+const TESTIMONIALS = [
+  {stars:5,text:'"RENNESANS da Matematika kursini tamomlagach, DTM da 85 ball oldim. O\'qituvchi Karimov aka juda tajribali va sabr-toqatli!"',name:'Sherzod T.',meta:'Matematika bitiruvchisi · 2024',color:'linear-gradient(135deg,#F5A623,#C47F0F)'},
+  {stars:5,text:'"Ingliz tili bo\'yicha IELTS 7.5 oldim! Nazarova opa o\'qitish uslubi juda samarali — 6 oy ichida shunday natijaga erishdim."',name:'Dilnoza M.',meta:'Ingliz tili bitiruvchisi · 2024',color:'linear-gradient(135deg,#4A90D9,#2563EB)'},
+  {stars:5,text:'"Fizikani noldan boshladim, hozir universitetda a\'lo o\'qiyapman. Toshmatov aka haqiqiy mutaxassis!"',name:'Kamol R.',meta:'Fizika bitiruvchisi · 2023',color:'linear-gradient(135deg,#34D399,#059669)'},
+  {stars:5,text:'"Kimyo olimpiadasiga tayorlandim va viloyat bosqichida 1-o\'rin oldim. Hasanova opa rahmat!"',name:'Feruza A.',meta:'Kimyo bitiruvchisi · 2024',color:'linear-gradient(135deg,#F472B6,#DB2777)'},
+  {stars:5,text:'"Informatika kursida Python va web dasturlash o\'rgandim. Endi freelance qilyapman. Rahimov aka zo\'r!'    ,name:'Jahongir U.',meta:'IT bitiruvchisi · 2024',color:'linear-gradient(135deg,#A78BFA,#7C3AED)'},
+  {stars:4,text:'"Markazning yondashuvi boshqacha — individual e\'tibor, kichik guruh. Qizimning natijalari sezilarli yaxshilandi."',name:'Nargiza (ona)',meta:'Farzandi Biologiya o\'qiydi',color:'linear-gradient(135deg,#FB923C,#EA580C)'},
+];
+
+const JOBS = [
+  {title:"Matematika o'qituvchisi",meta:"To'liq stavka · Offline",badge:'hot'},
+  {title:"Ingliz tili o'qituvchisi",meta:"Yarim stavka · Aralash",badge:'open'},
+  {title:"Informatika o'qituvchisi",meta:"To'liq stavka · Offline",badge:'hot'},
+  {title:"Administrator",meta:"To'liq stavka · Offline",badge:'open'},
+  {title:"SMM mutaxassis",meta:"Yarim stavka · Online",badge:'open'},
+];
+
+const QUIZ = {
+  'Matematika':[
+    {q:'2 + 2 × 2 = ?',opts:['6','8','4','10'],ans:0},
+    {q:'x² − 5x + 6 = 0 ning ildizlari?',opts:['2 va 3','1 va 6','−2 va −3','4 va 1'],ans:0},
+    {q:'sin²x + cos²x = ?',opts:['0','2','1','x'],ans:2},
+    {q:'log₂(8) = ?',opts:['2','4','3','8'],ans:2},
+    {q:'∫x dx = ?',opts:['x²','x²/2 + C','2x','1/x'],ans:1},
+  ],
+  'Ingliz tili':[
+    {q:'Which is correct?',opts:['I have went','I have gone','I has gone','I go gone'],ans:1},
+    {q:'"Ephemeral" means:',opts:['Everlasting','Short-lived','Ancient','Powerful'],ans:1},
+    {q:'He _____ here since 2020.',opts:['is','was','has been','had been'],ans:2},
+    {q:'Passive of "They built this house in 1990."',opts:['This house built in 1990','This house has been built','This house was built in 1990','This house is built'],ans:2},
+    {q:'"The apple of my eye" means:',opts:['A fruit','Something cherished','An eye problem','A painting'],ans:1},
+  ],
+  'Fizika':[
+    {q:'Yorug\'lik tezligi (bo\'shliqda):',opts:['3×10⁸ m/s','3×10⁶ m/s','3×10¹⁰ m/s','3×10⁴ m/s'],ans:0},
+    {q:'Nyuton 2-qonuni: F = ?',opts:['mv','ma','mg','m/a'],ans:1},
+    {q:'Issiqlikning SI birligi:',opts:['Watt','Joule','Kelvin','Newton'],ans:1},
+    {q:'Ohm qonuni: U = ?',opts:['I/R','IR','I+R','I²R'],ans:1},
+    {q:'Yer tortishish kuchi ~',opts:['8 m/s²','9.8 m/s²','10.5 m/s²','7 m/s²'],ans:1},
+  ],
+};
+
+/* ── QUIZ STATE ──────────────────── */
+let qSubjects = Object.keys(QUIZ);
+let qCurrent  = qSubjects[0];
+let qIdx      = 0;
+let qAnswers  = {};
+let qAnswered = {};
+
+/* ── RENDER COURSES ─────────────── */
+function renderCourses(filter='all'){
+  const g = document.getElementById('coursesGrid');
+  g.innerHTML = COURSES.map(c=>{
+    const hide = filter!=='all' && c.cat!==filter ? 'hide' : '';
+    return `<div class="course-card ${hide} reveal">
+      <div class="course-thumb" style="background:${c.color};">${c.emoji}</div>
+      <div class="course-body">
+        ${c.tag ? `<span class="course-tag" style="background:${c.color};color:${c.tagColor};">${c.tag}</span>` : '<span style="display:inline-block;height:22px;"></span>'}
+        <div class="course-name">${c.name}</div>
+        <div class="course-teacher"><i class="fas fa-user"></i> ${c.teacher}</div>
+        <div class="course-stats">
+          <div class="cs-item"><i class="fas fa-users"></i> ${c.students} o'quvchi</div>
+          <div class="cs-item"><i class="fas fa-clock"></i> ${c.duration}</div>
+          <div class="cs-item"><i class="fas fa-calendar"></i> ${c.sessions}</div>
+        </div>
+        <div class="course-footer">
+          <div class="course-price"><div class="cp-val">${c.price} so'm</div><div class="cp-unit">oyiga</div></div>
+          <button class="course-enroll" onclick="scrollID('enroll');toast('${c.name} kursi tanlandi 🎯','ok')">Yozilish</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  observeReveal();
+}
+
+function filterCourse(cat,btn){
+  document.querySelectorAll('.cft').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.course-card').forEach(card=>{
+    const name = card.querySelector('.course-name')?.textContent;
+    const c = COURSES.find(x=>x.name===name);
+    if(!c) return;
+    card.classList.toggle('hide', cat!=='all' && c.cat!==cat);
+  });
+}
+
+/* ── RENDER TEACHERS ────────────── */
+function renderTeachers(){
+  document.getElementById('teachersGrid').innerHTML = TEACHERS.map((t,i)=>`
+    <div class="teacher-card reveal d${(i%4)+1}">
+      <div class="tc-avatar-wrap">
+        <div class="tc-avatar" style="background:${t.color};">${t.i}</div>
+        <div class="tc-ring"></div>
+        <div class="tc-rating"><i class="fas fa-star"></i>${t.rating}</div>
+      </div>
+      <div class="tc-name">${t.name}</div>
+      <div class="tc-subject">${t.subj}</div>
+      <div class="tc-exp"><i class="fas fa-briefcase"></i> ${t.exp} tajriba</div>
+      <div class="tc-bio">${t.bio}</div>
+      <div class="tc-stats">
+        <div class="tc-stat"><div class="tc-stat-val">${t.students}</div><div class="tc-stat-key">O'quvchi</div></div>
+        <div class="tc-stat"><div class="tc-stat-val">${t.exp}</div><div class="tc-stat-key">Tajriba</div></div>
+        <div class="tc-stat"><div class="tc-stat-val">${t.rating}</div><div class="tc-stat-key">Reyting</div></div>
+      </div>
+    </div>`).join('');
+}
+
+/* ── RENDER ACHIEVEMENTS ─────────── */
+function renderAchievements(){
+  document.getElementById('achGrid').innerHTML = ACHIEVEMENTS.map((a,i)=>`
+    <div class="ach-card reveal d${(i%3)+1}">
+      <div class="ach-medal">${a.medal}</div>
+      <div class="ach-name">${a.name}</div>
+      <div class="ach-subject">${a.subj}</div>
+      <span class="ach-result">${a.result}</span>
+      <div class="ach-year">${a.year}</div>
+    </div>`).join('');
+}
+
+/* ── RENDER NEWS ─────────────────── */
+function renderNews(){
+  const feat = NEWS_DATA[0];
+  const rest = NEWS_DATA.slice(1);
+  document.getElementById('newsGrid').innerHTML = `
+    <div class="news-featured reveal-left" onclick="">
+      <div class="news-featured-thumb">${feat.emoji}</div>
+      <div class="news-featured-body">
+        <span class="news-tag">${feat.tag}</span>
+        <div class="news-date">${feat.date}</div>
+        <div class="news-title">${feat.title}</div>
+        <div class="news-desc">${feat.desc}</div>
+      </div>
+    </div>
+    <div class="news-list reveal-right">
+      ${rest.map(n=>`
+        <div class="news-item">
+          <div class="news-item-thumb">${n.emoji}</div>
+          <div class="news-item-body">
+            <div class="ni-tag">${n.tag}</div>
+            <div class="ni-title">${n.title}</div>
+            <div class="ni-date">${n.date}</div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+}
+
+/* ── RENDER TESTIMONIALS ─────────── */
+function renderTestimonials(){
+  document.getElementById('testiGrid').innerHTML = TESTIMONIALS.map((t,i)=>`
+    <div class="testi-card reveal d${(i%3)+1}">
+      <div class="testi-stars">${'<i class="fas fa-star"></i>'.repeat(t.stars)}</div>
+      <div class="testi-text">${t.text}</div>
+      <div class="testi-author">
+        <div class="ta-avatar" style="background:${t.color};">${t.name[0]}</div>
+        <div><div class="ta-name">${t.name}</div><div class="ta-meta">${t.meta}</div></div>
+      </div>
+    </div>`).join('');
+}
+
+/* ── RENDER JOB CARDS ────────────── */
+function renderJobs(){
+  document.getElementById('jobCards').innerHTML = JOBS.map(j=>`
+    <div class="job-card">
+      <div class="jc-title">${j.title}</div>
+      <div class="jc-meta">${j.meta}</div>
+      <span class="jc-badge ${j.badge}">${j.badge==='hot'?'🔥 Shoshilinch':'✅ Bo\'sh o\'rin'}</span>
+    </div>`).join('');
+}
+
+/* ── QUIZ ───────────────────────── */
+function renderQTabs(){
+  document.getElementById('qboxTabs').innerHTML = qSubjects.map(s=>
+    `<button class="qbox-tab ${s===qCurrent?'active':''}" onclick="switchQ('${s}',this)">${s}</button>`
+  ).join('');
+}
+function switchQ(subj,btn){
+  qCurrent=subj; qIdx=0; qAnswers={}; qAnswered={};
+  document.querySelectorAll('.qbox-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('qboxResult').style.display='none';
+  document.getElementById('qboxBody').style.display='block';
+  document.getElementById('qboxFooter').style.display='flex';
+  renderQQuestion();
+}
+function renderQQuestion(){
+  const qs = QUIZ[qCurrent];
+  const q  = qs[qIdx];
+  const letters = ['A','B','C','D'];
+  document.getElementById('qboxBody').innerHTML = `
+    <div class="q-num">Savol ${qIdx+1} / ${qs.length}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="q-options">${q.opts.map((o,i)=>{
+      let cls='';
+      if(qAnswered[qIdx]!==undefined){
+        if(i===q.ans) cls='ok';
+        else if(i===qAnswered[qIdx]) cls='no';
+      } else if(qAnswers[qIdx]===i) cls='sel';
+      return `<div class="q-opt ${cls}" onclick="selectQ(${i})">
+        <div class="q-letter">${letters[i]}</div>${o}
+      </div>`;
+    }).join('')}</div>`;
+  const pct = ((qIdx+1)/qs.length)*100;
+  document.getElementById('qboxFill').style.width = pct+'%';
+  document.getElementById('qboxProgTxt').textContent = `${qIdx+1} / ${qs.length}`;
+  const isLast = qIdx===qs.length-1;
+  const nb = document.getElementById('qNextBtn');
+  nb.innerHTML = isLast ? 'Natija <i class="fas fa-check"></i>' : 'Keyingi <i class="fas fa-arrow-right"></i>';
+}
+function selectQ(i){
+  if(qAnswered[qIdx]!==undefined) return;
+  qAnswers[qIdx]=i; qAnswered[qIdx]=i;
+  const q=QUIZ[qCurrent][qIdx];
+  renderQQuestion();
+  toast(i===q.ans ? "To'g'ri! 🎉" : "Xato! To'g'ri: "+q.opts[q.ans], i===q.ans?'ok':'err');
+}
+function qNav(d){
+  const qs=QUIZ[qCurrent];
+  const next=qIdx+d;
+  if(next<0) return;
+  if(next>=qs.length){ showQResult(); return; }
+  qIdx=next; renderQQuestion();
+}
+function showQResult(){
+  const qs=QUIZ[qCurrent];
+  let ok=0;
+  qs.forEach((q,i)=>{ if(qAnswered[i]===q.ans) ok++; });
+  const pct=Math.round((ok/qs.length)*100);
+  const em=pct>=80?'🎉':pct>=60?'👍':'📚';
+  const msg=pct>=80?"Ajoyib! Siz yuqori darajaga tayyorsiz.":pct>=60?"Yaxshi natija! Kurs sizga yana yaxshilaydi.":"Asoslarni mustahkamlash kerak. Kursimiz yordam beradi!";
+  document.getElementById('qboxBody').style.display='none';
+  document.getElementById('qboxFooter').style.display='none';
+  const r=document.getElementById('qboxResult');
+  r.style.display='block';
+  r.innerHTML=`<div class="qr-emoji">${em}</div>
+    <div class="qr-title">Test yakunlandi!</div>
+    <div class="qr-score">${ok} / ${qs.length}</div>
+    <div class="qr-msg">${msg}</div>
+    <button class="qr-restart" onclick="restartQ()">Qayta topshirish</button>
+    <button class="qr-enroll" onclick="scrollID('enroll')">Kursga yozilish</button>`;
+}
+function restartQ(){
+  qIdx=0; qAnswers={}; qAnswered={};
+  document.getElementById('qboxResult').style.display='none';
+  document.getElementById('qboxBody').style.display='block';
+  document.getElementById('qboxFooter').style.display='flex';
+  renderQQuestion();
+}
+
+/* ── FORMS ──────────────────────── */
+function selLevel(btn,val){
+  document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('eL').value=val;
+}
+function submitEnroll(){
+  const n=document.getElementById('eN').value.trim();
+  const p=document.getElementById('eP').value.trim();
+  const c=document.getElementById('eC').value;
+  const l=document.getElementById('eL').value;
+  if(!n||!p||!c||!l){toast("Barcha majburiy maydonlarni to'ldiring!",'err');return;}
+  toast(`${n} — muvaffaqiyatli ro'yxatdan o'tildi! Tez orada bog'lanamiz 🎉`,'ok');
+  document.getElementById('eN').value='';
+  document.getElementById('eP').value='';
+  document.getElementById('eC').value='';
+  document.getElementById('eL').value='';
+  document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('sel'));
+}
+function submitJob(){
+  const f=document.getElementById('jF').value.trim();
+  const p=document.getElementById('jP').value.trim();
+  const e=document.getElementById('jE').value.trim();
+  const m=document.getElementById('jM').value.trim();
+  const s=document.getElementById('jS').value;
+  const a=document.getElementById('jA').value.trim();
+  if(!f||!p||!e||!m||!s||!a){toast("Barcha maydonlarni to'ldiring!",'err');return;}
+  toast(`${f} — arizangiz qabul qilindi! 1-2 ish kuni ichida bog'lanamiz 📋`,'ok');
+  ['jF','jP','jE','jM','jA'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('jS').value='';
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+}
+
+/* ── ADMIN ──────────────────────── */
+function gotoAdmin(){window.location.href='admin-login.html';}
+
+/* ── MOBILE NAV ─────────────────── */
+function openMobile(){document.getElementById('mobileNav').classList.add('open');document.body.style.overflow='hidden';}
+function closeMobile(){document.getElementById('mobileNav').classList.remove('open');document.body.style.overflow='';}
+
+/* ── SCROLL UTILS ───────────────── */
+function scrollID(id){
+  const el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ── NAVBAR ─────────────────────── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>60);
+  const secs=['home','about','courses','teachers','ach','news','quiz','enroll','job'];
+  let cur='';
+  secs.forEach(id=>{const el=document.getElementById(id);if(el&&scrollY>=el.offsetTop-80)cur=id;});
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur));
+});
+
+/* ── COUNTERS ───────────────────── */
+function animateCounters(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target=+el.getAttribute('data-count');
+    const dur=1600;
+    const step=target/(dur/16);
+    let cur=0;
+    const t=setInterval(()=>{
+      cur+=step;
+      if(cur>=target){cur=target;clearInterval(t);}
+      el.textContent=Math.floor(cur)+(el.closest('.hero-stat')?'+':'');
+    },16);
+  });
+}
+
+/* ── SCROLL REVEAL ──────────────── */
+function observeReveal(){
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('in'),i*80);
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+}
+
+/* Counter trigger */
+new IntersectionObserver((entries)=>{
+  if(entries[0].isIntersecting){animateCounters();}
+},{threshold:0.3}).observe(document.querySelector('.hero-stats'));
+
+/* ── TOAST ──────────────────────── */
+function toast(msg,type='ok'){
+  const ic={ok:'fas fa-check-circle',err:'fas fa-times-circle',info:'fas fa-info-circle'};
+  const col={ok:'#10B981',err:'#EF4444',info:'#F5A623'};
+  const el=document.createElement('div');
+  el.className=`toast ${type}`;
+  el.style.borderLeftColor=col[type]||col.ok;
+  el.innerHTML=`<i class="${ic[type]||ic.ok}" style="color:${col[type]||col.ok};font-size:16px;"></i> ${msg}`;
+  document.getElementById('toastWrap').appendChild(el);
+  setTimeout(()=>el.remove(),3200);
+}
+
+/* ── INIT ───────────────────────── */
+document.addEventListener('DOMContentLoaded',()=>{
+  renderCourses();
+  renderTeachers();
+  renderAchievements();
+  renderNews();
+  renderTestimonials();
+  renderJobs();
+  renderQTabs();
+  renderQQuestion();
+  observeReveal();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RENNESANS — Admin Kirish</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+
+/* =====================
+   ROOT & RESET
+   ===================== */
+:root {
+  --gold:        #F5A623;
+  --gold-light:  #FFD580;
+  --gold-dark:   #C47F0F;
+  --navy:        #0D1B2A;
+  --navy-mid:    #1A2E42;
+  --navy-soft:   #243B55;
+  --sky:         #4A90D9;
+  --cream:       #FFFDF5;
+  --white:       #FFFFFF;
+  --text-muted:  rgba(255,255,255,0.45);
+  --text-soft:   rgba(255,255,255,0.7);
+  --border-dim:  rgba(245,166,35,0.18);
+  --border-glow: rgba(245,166,35,0.5);
+  --error:       #F87171;
+  --success:     #34D399;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* =====================
+   ANIMATED BACKGROUND
+   ===================== */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Grid pattern */
+.bg-layer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(245,166,35,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,166,35,0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: gridShift 20s linear infinite;
+}
+@keyframes gridShift {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(56px); }
+}
+
+/* Orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: orbFloat linear infinite;
+}
+.orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(245,166,35,0.1) 0%, transparent 70%);
+  top: -200px; right: -150px;
+  animation-duration: 18s;
+}
+.orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(74,144,217,0.09) 0%, transparent 70%);
+  bottom: -100px; left: -100px;
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+.orb-3 {
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(245,166,35,0.07) 0%, transparent 70%);
+  top: 40%; left: 20%;
+  animation-duration: 14s;
+}
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33%       { transform: translate(30px,-20px) scale(1.05); }
+  66%       { transform: translate(-20px,30px) scale(0.97); }
+}
+
+/* Floating particles */
+.particles { position: absolute; inset: 0; }
+.particle {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  animation: particleFly linear infinite;
+}
+@keyframes particleFly {
+  0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+/* =====================
+   LAYOUT
+   ===================== */
+.login-wrapper {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 920px;
+  max-width: 96vw;
+  min-height: 580px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(245,166,35,0.15),
+    0 40px 100px rgba(0,0,0,0.6),
+    0 0 60px rgba(245,166,35,0.06);
+  animation: wrapperIn 0.7s cubic-bezier(0.34,1.2,0.64,1) both;
+}
+@keyframes wrapperIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* =====================
+   LEFT PANEL — BRAND
+   ===================== */
+.brand-panel {
+  background: linear-gradient(145deg, var(--navy-mid) 0%, var(--navy-soft) 100%);
+  padding: 52px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid rgba(245,166,35,0.1);
+}
+
+/* Diagonal accent */
+.brand-panel::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,166,35,0.12) 0%, transparent 70%);
+}
+.brand-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74,144,217,0.1) 0%, transparent 70%);
+}
+
+/* Logo */
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: fadeSlideRight 0.6s ease 0.2s both;
+}
+.brand-logo-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 24px;
+  color: var(--navy);
+  box-shadow:
+    0 6px 20px rgba(245,166,35,0.45),
+    0 0 0 1px rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+.brand-logo-text { display: flex; flex-direction: column; }
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 19px;
+  color: var(--gold);
+  letter-spacing: 2.5px;
+  line-height: 1;
+}
+.brand-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Main brand content */
+.brand-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0;
+  animation: fadeSlideRight 0.6s ease 0.35s both;
+}
+
+.brand-tagline {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+.brand-tagline em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.brand-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 36px;
+  max-width: 280px;
+}
+
+/* Stats pills */
+.brand-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.brand-stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(245,166,35,0.12);
+  border-radius: 12px;
+  padding: 10px 14px;
+  transition: all 0.3s;
+}
+.brand-stat-pill:hover {
+  background: rgba(245,166,35,0.06);
+  border-color: rgba(245,166,35,0.25);
+}
+.bsp-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: rgba(245,166,35,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.bsp-info { flex: 1; }
+.bsp-val {
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
+.bsp-key {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Brand footer */
+.brand-footer {
+  animation: fadeSlideRight 0.6s ease 0.45s both;
+}
+.brand-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.25s;
+  padding: 6px 0;
+}
+.brand-back-link:hover {
+  color: var(--gold);
+  gap: 10px;
+}
+
+@keyframes fadeSlideRight {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* =====================
+   RIGHT PANEL — FORM
+   ===================== */
+.form-panel {
+  background: rgba(255,253,245,0.03);
+  backdrop-filter: blur(20px);
+  padding: 52px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  background: linear-gradient(160deg, #111E2E 0%, #0D1B2A 100%);
+}
+
+/* Top bar */
+.form-top {
+  position: absolute;
+  top: 28px; right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(245,166,35,0.1);
+  border: 1px solid rgba(245,166,35,0.2);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 99px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.admin-badge i { font-size: 9px; }
+
+/* Form header */
+.form-header {
+  margin-bottom: 38px;
+  animation: fadeSlideLeft 0.6s ease 0.3s both;
+}
+.form-hello {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.form-title span { color: var(--gold); }
+.form-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@keyframes fadeSlideLeft {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Input groups */
+.input-group {
+  margin-bottom: 18px;
+  animation: fadeSlideLeft 0.6s ease both;
+}
+.input-group:nth-child(1) { animation-delay: 0.4s; }
+.input-group:nth-child(2) { animation-delay: 0.5s; }
+.input-group:nth-child(3) { animation-delay: 0.55s; }
+
+.input-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.input-label-note {
+  font-size: 10px;
+  color: rgba(255,255,255,0.25);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.25);
+  pointer-events: none;
+  transition: color 0.25s;
+  z-index: 2;
+}
+.form-input {
+  width: 100%;
+  padding: 14px 16px 14px 46px;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.3s;
+  outline: none;
+}
+.form-input::placeholder { color: rgba(255,255,255,0.2); }
+.form-input:focus {
+  background: rgba(245,166,35,0.06);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.1);
+}
+.form-input:focus + .input-icon,
+.input-wrap:focus-within .input-icon { color: var(--gold); }
+
+/* Password toggle */
+.pw-toggle {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.2);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s;
+  z-index: 3;
+}
+.pw-toggle:hover { color: var(--gold); }
+
+/* Password strength */
+.pw-strength {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  align-items: center;
+}
+.pw-bar {
+  flex: 1;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.08);
+  transition: background 0.3s;
+}
+.pw-bar.filled-weak   { background: var(--error); }
+.pw-bar.filled-medium { background: var(--gold); }
+.pw-bar.filled-strong { background: var(--success); }
+.pw-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  white-space: nowrap;
+  margin-left: 6px;
+}
+
+/* Error message */
+.error-msg {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--error);
+  animation: shakeMsg 0.4s ease;
+}
+.error-msg.visible { display: flex; }
+@keyframes shakeMsg {
+  0%,100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
+/* Attempts indicator */
+.attempts-bar {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+}
+.attempt-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  transition: background 0.3s;
+}
+.attempt-dot.used { background: var(--error); }
+
+/* Remember me */
+.remember-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  animation: fadeSlideLeft 0.6s ease 0.55s both;
+}
+.remember-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  transition: color 0.2s;
+}
+.remember-check:hover { color: rgba(255,255,255,0.7); }
+.custom-check {
+  width: 18px; height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.04);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s;
+  flex-shrink: 0;
+}
+.custom-check.checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.custom-check.checked::after {
+  content: '✓';
+  font-size: 11px;
+  color: var(--navy);
+  font-weight: 700;
+}
+.form-hint {
+  font-size: 12px;
+  color: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.form-hint:hover { color: var(--gold); }
+
+/* Submit button */
+.btn-submit {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  box-shadow: 0 6px 24px rgba(245,166,35,0.4);
+  letter-spacing: 0.3px;
+  animation: fadeSlideLeft 0.6s ease 0.6s both;
+}
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(245,166,35,0.55);
+}
+.btn-submit:hover::before { opacity: 1; }
+.btn-submit:active { transform: translateY(0); }
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Loading spinner inside button */
+.btn-spinner {
+  display: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(13,27,42,0.3);
+  border-top-color: var(--navy);
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.btn-text { transition: opacity 0.2s; }
+
+/* Divider */
+.form-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 18px;
+  animation: fadeSlideLeft 0.6s ease 0.65s both;
+}
+.form-divider::before,
+.form-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+}
+.form-divider span {
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  white-space: nowrap;
+}
+
+/* Security info */
+.security-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  animation: fadeSlideLeft 0.6s ease 0.7s both;
+}
+.security-info i {
+  font-size: 13px;
+  color: rgba(255,255,255,0.2);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+.security-info span {
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  line-height: 1.6;
+}
+
+/* =====================
+   SUCCESS SCREEN
+   ===================== */
+.success-screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  height: 100%;
+}
+.success-screen.visible { display: flex; }
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.success-ring {
+  position: relative;
+  width: 88px; height: 88px;
+  margin-bottom: 24px;
+}
+.success-ring svg {
+  width: 88px; height: 88px;
+  transform: rotate(-90deg);
+}
+.success-ring-circle {
+  fill: none;
+  stroke: rgba(52,211,153,0.15);
+  stroke-width: 4;
+}
+.success-ring-fill {
+  fill: none;
+  stroke: var(--success);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 251.2;
+  stroke-dashoffset: 251.2;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+.success-ring-fill.animate { stroke-dashoffset: 0; }
+.success-icon {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  color: var(--success);
+}
+
+.success-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.success-name {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+.success-progress-wrap {
+  width: 200px;
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.success-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--success));
+  border-radius: 99px;
+  width: 0%;
+  transition: width 2s linear;
+}
+.success-progress-fill.animate { width: 100%; }
+.success-redirect-text {
+  font-size: 12px;
+  color: rgba(255,255,255,0.25);
+}
+
+/* =====================
+   LOCKOUT SCREEN
+   ===================== */
+.lockout-screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.lockout-screen.visible { display: flex; }
+.lockout-icon {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: rgba(248,113,113,0.1);
+  border: 2px solid rgba(248,113,113,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  color: var(--error);
+  margin-bottom: 20px;
+  animation: lockPulse 2s infinite;
+}
+@keyframes lockPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(248,113,113,0.3); }
+  50%      { box-shadow: 0 0 0 12px rgba(248,113,113,0); }
+}
+.lockout-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--error);
+  margin-bottom: 10px;
+}
+.lockout-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  max-width: 260px;
+}
+.lockout-countdown {
+  font-family: 'Space Mono', monospace;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.lockout-countdown-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* =====================
+   FLOATING CURSOR GLOW
+   ===================== */
+.cursor-glow {
+  position: fixed;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: all 0.12s ease;
+}
+
+/* =====================
+   INPUT SHAKE ANIM
+   ===================== */
+.shake {
+  animation: inputShake 0.4s ease;
+}
+@keyframes inputShake {
+  0%,100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-5px); }
+  80%      { transform: translateX(5px); }
+}
+
+/* =====================
+   RESPONSIVE
+   ===================== */
+@media (max-width: 700px) {
+  .login-wrapper {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    border-radius: 16px;
+  }
+  .brand-panel { display: none; }
+  .form-panel { padding: 40px 28px; border-radius: 16px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Cursor glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Background -->
+<div class="bg-layer">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="particles" id="particles"></div>
+</div>
+
+<!-- =====================
+     MAIN WRAPPER
+     ===================== -->
+<div class="login-wrapper">
+
+  <!-- LEFT: BRAND PANEL -->
+  <div class="brand-panel">
+    <div class="brand-logo">
+      <div class="brand-logo-icon">R</div>
+      <div class="brand-logo-text">
+        <span class="brand-name">RENNESANS</span>
+        <span class="brand-sub">O'quv Markazi</span>
+      </div>
+    </div>
+
+    <div class="brand-content">
+      <div class="brand-tagline">
+        Bilim —<br><em>kelajak</em><br>kaliti
+      </div>
+      <p class="brand-desc">
+        Markazimizning maxsus boshqaruv tizimiga xush kelibsiz. Faqat vakolatli adminlar kirish huquqiga ega.
+      </p>
+      <div class="brand-stats">
+        <div class="brand-stat-pill">
+          <div class="bsp-icon"><i class="fas fa-user-graduate"></i></div>
+          <div class="bsp-info">
+            <div class="bsp-val">248+</div>
+            <div class="bsp-key">Faol o'quvchilar</div>
+          </div>
+        </div>
+        <div class="brand-stat-pill">
+          <div class="bsp-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <div class="bsp-info">
+            <div class="bsp-val">18</div>
+            <div class="bsp-key">Mutaxassis o'qituvchi</div>
+          </div>
+        </div>
+        <div class="brand-stat-pill">
+          <div class="bsp-icon"><i class="fas fa-book-open"></i></div>
+          <div class="bsp-info">
+            <div class="bsp-val">12</div>
+            <div class="bsp-key">Fan yo'nalishi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-footer">
+      <a href="index.html" class="brand-back-link">
+        <i class="fas fa-arrow-left"></i>
+        Asosiy saytga qaytish
+      </a>
+    </div>
+  </div>
+
+  <!-- RIGHT: FORM PANEL -->
+  <div class="form-panel">
+
+    <!-- Top badge -->
+    <div class="form-top">
+      <div class="admin-badge">
+        <i class="fas fa-shield-alt"></i> Admin Zone
+      </div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <div class="form-header">
+        <div class="form-hello">Xush kelibsiz</div>
+        <div class="form-title">Admin <span>Kirish</span></div>
+        <div class="form-subtitle">Faqat vakolatli xodimlar uchun. Barcha kirishlar qayd etiladi.</div>
+      </div>
+
+      <!-- USERNAME -->
+      <div class="input-group">
+        <div class="input-label">
+          <span>Foydalanuvchi nomi</span>
+          <span class="input-label-note">Majburiy</span>
+        </div>
+        <div class="input-wrap">
+          <i class="fas fa-user input-icon"></i>
+          <input
+            type="text"
+            class="form-input"
+            id="usernameInput"
+            placeholder="admin"
+            autocomplete="username"
+            onkeydown="handleKey(event)"
+            oninput="clearError()"
+          >
+        </div>
+        <div class="error-msg" id="usernameError">
+          <i class="fas fa-exclamation-circle"></i>
+          <span>Foydalanuvchi nomi noto'g'ri</span>
+        </div>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="input-group">
+        <div class="input-label">
+          <span>Parol</span>
+          <span class="input-label-note">Katta-kichik harfga e'tibor bering</span>
+        </div>
+        <div class="input-wrap">
+          <i class="fas fa-lock input-icon"></i>
+          <input
+            type="password"
+            class="form-input"
+            id="passwordInput"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            onkeydown="handleKey(event)"
+            oninput="onPasswordInput(this)"
+          >
+          <button class="pw-toggle" type="button" onclick="togglePw()" tabindex="-1" id="pwToggle">
+            <i class="fas fa-eye" id="pwIcon"></i>
+          </button>
+        </div>
+        <!-- Password strength -->
+        <div class="pw-strength" id="pwStrength" style="display:none;">
+          <div class="pw-bar" id="pwBar1"></div>
+          <div class="pw-bar" id="pwBar2"></div>
+          <div class="pw-bar" id="pwBar3"></div>
+          <span class="pw-label" id="pwLabel"></span>
+        </div>
+        <div class="error-msg" id="passwordError">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="passwordErrorText">Parol noto'g'ri</span>
+        </div>
+        <!-- Attempts -->
+        <div class="attempts-bar" id="attemptsBar" style="display:none;">
+          <div class="attempt-dot" id="d1"></div>
+          <div class="attempt-dot" id="d2"></div>
+          <div class="attempt-dot" id="d3"></div>
+          <div class="attempt-dot" id="d4"></div>
+          <div class="attempt-dot" id="d5"></div>
+        </div>
+      </div>
+
+      <!-- REMEMBER + HINT -->
+      <div class="remember-row">
+        <label class="remember-check" onclick="toggleRemember()">
+          <div class="custom-check" id="remCheck"></div>
+          <span>Eslab qolish</span>
+        </label>
+        <span class="form-hint" onclick="showHint()">Parolni unutdingizmi?</span>
+      </div>
+
+      <!-- SUBMIT -->
+      <button class="btn-submit" id="submitBtn" onclick="handleLogin()">
+        <span class="btn-text" id="btnText">
+          <i class="fas fa-sign-in-alt" style="margin-right:8px;"></i>Kirish
+        </span>
+        <div class="btn-spinner" id="btnSpinner"></div>
+      </button>
+
+      <div class="form-divider"><span>Xavfsiz ulanish</span></div>
+
+      <div class="security-info">
+        <i class="fas fa-shield-alt"></i>
+        <span>Barcha kirishlar vaqt va IP manzil bilan qayd etiladi. Noto'g'ri urinishlar bloklashga olib keladi.</span>
+      </div>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-ring">
+        <svg viewBox="0 0 88 88">
+          <circle class="success-ring-circle" cx="44" cy="44" r="40"/>
+          <circle class="success-ring-fill" id="successRingFill" cx="44" cy="44" r="40"/>
+        </svg>
+        <div class="success-icon"><i class="fas fa-check"></i></div>
+      </div>
+      <div class="success-title">Muvaffaqiyat!</div>
+      <div class="success-name">Salom, <strong id="successName" style="color:var(--gold);">Admin</strong>!<br>Admin panelga o'tmoqdasiz...</div>
+      <div class="success-progress-wrap">
+        <div class="success-progress-fill" id="successProgressFill"></div>
+      </div>
+      <div class="success-redirect-text">Iltimos kuting...</div>
+    </div>
+
+    <!-- LOCKOUT SCREEN -->
+    <div class="lockout-screen" id="lockoutScreen">
+      <div class="lockout-icon"><i class="fas fa-ban"></i></div>
+      <div class="lockout-title">Kirish bloklandi</div>
+      <div class="lockout-desc">
+        Ko'p marta noto'g'ri urinish aniqlandi. Xavfsizlik maqsadida kirish vaqtincha bloklandi.
+      </div>
+      <div class="lockout-countdown" id="lockdownTimer">02:00</div>
+      <div class="lockout-countdown-label">qayta urinishgacha</div>
+    </div>
+
+  </div><!-- /form-panel -->
+</div><!-- /login-wrapper -->
+
+
+<script>
+/* =====================
+   CONFIG — O'zingizning ma'lumotlaringizni shu yerdan o'zgartiring!
+   ===================== */
+const ADMIN_CREDENTIALS = [
+  { username: 'admin',        password: 'admin786',     name: 'Admin Rahimov',    role: 'Super Admin' },
+  { username: 'director',     password: 'rennesans2025',name: 'Direktor Karimov', role: 'Direktor'    },
+  { username: 'rennesans',    password: '786786',       name: 'RENNESANS Admin',  role: 'Admin'       },
+];
+const MAX_ATTEMPTS  = 5;    // Nechta urinishdan keyin bloklash
+const LOCKOUT_SECS  = 120;  // Bloklash davomiyligi (soniya)
+const REDIRECT_URL  = 'admin.html'; // Admin panel manzili
+
+/* =====================
+   STATE
+   ===================== */
+let attempts       = 0;
+let isLocked       = false;
+let isRemembered   = false;
+let lockTimer      = null;
+let lockRemaining  = LOCKOUT_SECS;
+
+/* =====================
+   PARTICLES
+   ===================== */
+function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      width: ${Math.random() * 3 + 1}px;
+      height: ${Math.random() * 3 + 1}px;
+      animation-duration: ${Math.random() * 12 + 8}s;
+      animation-delay: ${Math.random() * 10}s;
+      opacity: ${Math.random() * 0.5 + 0.1};
+    `;
+    container.appendChild(p);
+  }
+}
+
+/* =====================
+   CURSOR GLOW
+   ===================== */
+document.addEventListener('mousemove', (e) => {
+  const glow = document.getElementById('cursorGlow');
+  glow.style.left = e.clientX + 'px';
+  glow.style.top  = e.clientY + 'px';
+});
+
+/* =====================
+   PASSWORD TOGGLE
+   ===================== */
+function togglePw() {
+  const inp  = document.getElementById('passwordInput');
+  const icon = document.getElementById('pwIcon');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    icon.className = 'fas fa-eye-slash';
+  } else {
+    inp.type = 'password';
+    icon.className = 'fas fa-eye';
+  }
+}
+
+/* =====================
+   PASSWORD STRENGTH
+   ===================== */
+function onPasswordInput(inp) {
+  clearError();
+  const val = inp.value;
+  const wrap = document.getElementById('pwStrength');
+  if (!val) { wrap.style.display = 'none'; return; }
+
+  wrap.style.display = 'flex';
+  const b1 = document.getElementById('pwBar1');
+  const b2 = document.getElementById('pwBar2');
+  const b3 = document.getElementById('pwBar3');
+  const lbl = document.getElementById('pwLabel');
+
+  let strength = 0;
+  if (val.length >= 6) strength++;
+  if (val.length >= 10) strength++;
+  if (/[A-Z]/.test(val) && /[0-9]/.test(val)) strength++;
+
+  b1.className = 'pw-bar';
+  b2.className = 'pw-bar';
+  b3.className = 'pw-bar';
+
+  if (strength === 1) {
+    b1.classList.add('filled-weak');
+    lbl.textContent = 'Zaif';
+    lbl.style.color = '#F87171';
+  } else if (strength === 2) {
+    b1.classList.add('filled-medium');
+    b2.classList.add('filled-medium');
+    lbl.textContent = "O'rtacha";
+    lbl.style.color = '#F5A623';
+  } else if (strength === 3) {
+    b1.classList.add('filled-strong');
+    b2.classList.add('filled-strong');
+    b3.classList.add('filled-strong');
+    lbl.textContent = 'Kuchli';
+    lbl.style.color = '#34D399';
+  }
+}
+
+/* =====================
+   REMEMBER ME
+   ===================== */
+function toggleRemember() {
+  isRemembered = !isRemembered;
+  const chk = document.getElementById('remCheck');
+  chk.classList.toggle('checked', isRemembered);
+}
+
+/* =====================
+   ENTER KEY
+   ===================== */
+function handleKey(e) {
+  if (e.key === 'Enter') handleLogin();
+}
+
+/* =====================
+   CLEAR ERROR
+   ===================== */
+function clearError() {
+  document.getElementById('usernameError').classList.remove('visible');
+  document.getElementById('passwordError').classList.remove('visible');
+  document.getElementById('usernameInput').classList.remove('shake');
+  document.getElementById('passwordInput').classList.remove('shake');
+}
+
+/* =====================
+   SHOW HINT
+   ===================== */
+function showHint() {
+  const hintBox = document.createElement('div');
+  hintBox.style.cssText = `
+    position:fixed;inset:0;background:rgba(13,27,42,0.7);backdrop-filter:blur(6px);
+    z-index:9999;display:flex;align-items:center;justify-content:center;
+  `;
+  hintBox.innerHTML = `
+    <div style="background:#1A2E42;border-radius:16px;padding:32px;max-width:340px;width:90%;
+                border:1px solid rgba(245,166,35,0.2);text-align:center;
+                animation:popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);">
+      <div style="font-size:32px;margin-bottom:14px;">🔑</div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;
+                  color:white;margin-bottom:10px;">Parolni tiklash</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;margin-bottom:20px;">
+        Parolingizni unutgan bo'lsangiz, tizim administratori bilan bog'laning 
+        yoki quyidagi raqamga qo'ng'iroq qiling.
+      </p>
+      <div style="background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.2);
+                  border-radius:10px;padding:12px 16px;margin-bottom:20px;">
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:4px;">Aloqa raqam</div>
+        <div style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:#F5A623;">
+          +998 90 000 00 00
+        </div>
+      </div>
+      <button onclick="this.closest('div[style]').remove()"
+              style="background:linear-gradient(135deg,#F5A623,#C47F0F);color:#0D1B2A;
+                     font-weight:700;font-size:13px;padding:11px 28px;border-radius:99px;
+                     border:none;cursor:pointer;width:100%;">
+        Yopish
+      </button>
+    </div>
+  `;
+  document.body.appendChild(hintBox);
+  hintBox.addEventListener('click', (e) => { if (e.target === hintBox) hintBox.remove(); });
+}
+
+/* =====================
+   UPDATE ATTEMPTS BAR
+   ===================== */
+function updateAttemptsBar() {
+  const bar = document.getElementById('attemptsBar');
+  if (attempts === 0) { bar.style.display = 'none'; return; }
+  bar.style.display = 'flex';
+  for (let i = 1; i <= 5; i++) {
+    const dot = document.getElementById('d' + i);
+    if (dot) dot.classList.toggle('used', i <= attempts);
+  }
+}
+
+/* =====================
+   LOCKOUT
+   ===================== */
+function startLockout() {
+  isLocked      = true;
+  lockRemaining = LOCKOUT_SECS;
+
+  document.getElementById('loginForm').style.display    = 'none';
+  document.getElementById('lockoutScreen').classList.add('visible');
+
+  lockTimer = setInterval(() => {
+    lockRemaining--;
+    const m = String(Math.floor(lockRemaining / 60)).padStart(2, '0');
+    const s = String(lockRemaining % 60).padStart(2, '0');
+    document.getElementById('lockdownTimer').textContent = `${m}:${s}`;
+
+    if (lockRemaining <= 0) {
+      clearInterval(lockTimer);
+      isLocked  = false;
+      attempts  = 0;
+      document.getElementById('lockoutScreen').classList.remove('visible');
+      document.getElementById('loginForm').style.display = 'block';
+      document.getElementById('attemptsBar').style.display = 'none';
+      for (let i = 1; i <= 5; i++) {
+        const d = document.getElementById('d' + i);
+        if (d) d.classList.remove('used');
+      }
+    }
+  }, 1000);
+}
+
+/* =====================
+   SHOW SUCCESS
+   ===================== */
+function showSuccess(adminName) {
+  document.getElementById('loginForm').style.display = 'none';
+  const sc = document.getElementById('successScreen');
+  sc.classList.add('visible');
+  document.getElementById('successName').textContent = adminName;
+
+  // Animate ring
+  setTimeout(() => {
+    document.getElementById('successRingFill').classList.add('animate');
+  }, 100);
+
+  // Progress bar
+  setTimeout(() => {
+    document.getElementById('successProgressFill').classList.add('animate');
+  }, 400);
+
+  // Redirect
+  setTimeout(() => {
+    window.location.href = REDIRECT_URL;
+  }, 2400);
+}
+
+/* =====================
+   MAIN LOGIN HANDLER
+   ===================== */
+function handleLogin() {
+  if (isLocked) return;
+
+  const usernameVal = document.getElementById('usernameInput').value.trim();
+  const passwordVal = document.getElementById('passwordInput').value;
+  const btn         = document.getElementById('submitBtn');
+  const btnText     = document.getElementById('btnText');
+  const spinner     = document.getElementById('btnSpinner');
+
+  // Basic validation
+  if (!usernameVal) {
+    document.getElementById('usernameError').classList.add('visible');
+    document.getElementById('usernameInput').classList.add('shake');
+    setTimeout(() => document.getElementById('usernameInput').classList.remove('shake'), 400);
+    return;
+  }
+  if (!passwordVal) {
+    document.getElementById('passwordError').classList.add('visible');
+    document.getElementById('passwordErrorText').textContent = 'Parol kiritilmadi';
+    document.getElementById('passwordInput').classList.add('shake');
+    setTimeout(() => document.getElementById('passwordInput').classList.remove('shake'), 400);
+    return;
+  }
+
+  // Show loading
+  btn.disabled     = true;
+  btnText.style.display  = 'none';
+  spinner.style.display  = 'block';
+
+  // Simulate auth delay
+  setTimeout(() => {
+    btn.disabled    = false;
+    btnText.style.display = 'flex';
+    btnText.style.alignItems = 'center';
+    btnText.style.justifyContent = 'center';
+    spinner.style.display = 'none';
+
+    // Check credentials
+    const match = ADMIN_CREDENTIALS.find(
+      c => c.username.toLowerCase() === usernameVal.toLowerCase() && c.password === passwordVal
+    );
+
+    if (match) {
+      // SUCCESS
+      attempts = 0;
+      if (isRemembered) {
+        sessionStorage.setItem('rennesans_admin', JSON.stringify({ name: match.name, role: match.role, time: Date.now() }));
+      }
+      showSuccess(match.name);
+    } else {
+      // FAIL
+      attempts++;
+      updateAttemptsBar();
+
+      const remaining = MAX_ATTEMPTS - attempts;
+
+      if (attempts >= MAX_ATTEMPTS) {
+        startLockout();
+        return;
+      }
+
+      // Show appropriate error
+      const userExists = ADMIN_CREDENTIALS.find(c => c.username.toLowerCase() === usernameVal.toLowerCase());
+
+      if (!userExists) {
+        document.getElementById('usernameError').classList.add('visible');
+        document.getElementById('usernameInput').classList.add('shake');
+        setTimeout(() => document.getElementById('usernameInput').classList.remove('shake'), 400);
+      } else {
+        document.getElementById('passwordError').classList.add('visible');
+        document.getElementById('passwordErrorText').textContent =
+          `Parol noto'g'ri. ${remaining} ta urinish qoldi.`;
+        document.getElementById('passwordInput').classList.add('shake');
+        document.getElementById('passwordInput').value = '';
+        setTimeout(() => document.getElementById('passwordInput').classList.remove('shake'), 400);
+      }
+
+      // Vibrate effect on wrapper
+      const wrapper = document.querySelector('.login-wrapper');
+      wrapper.classList.add('shake');
+      setTimeout(() => wrapper.classList.remove('shake'), 400);
+    }
+  }, 900);
+}
+
+/* =====================
+   AUTO-FILL CHECK (remembered)
+   ===================== */
+function checkRemembered() {
+  const stored = sessionStorage.getItem('rennesans_admin');
+  if (stored) {
+    try {
+      const data = JSON.parse(stored);
+      // If stored less than 8 hours ago, auto-redirect
+      if (Date.now() - data.time < 8 * 60 * 60 * 1000) {
+        showSuccess(data.name);
+      }
+    } catch(e) {}
+  }
+}
+
+/* =====================
+   INIT
+   ===================== */
+createParticles();
+checkRemembered();
+
+// Focus first field
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('usernameInput').focus();
+  }, 800);
+});
+
+// Prevent form resubmit on back button
+if (window.history.replaceState) {
+  window.history.replaceState(null, null, window.location.href);
+}
+</script>
+</body>
+</html>
